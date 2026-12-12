@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Garimpo Shop AI</title>
+<script>
+  // GitHub Pages nao tem fallback SPA: redireciona rotas como
+  // /products/beleza para /?/products/beleza, restaurada no index.html.
+  var l = window.location;
+  l.replace(
+    l.protocol + "//" + l.hostname + (l.port ? ":" + l.port : "") +
+    "/?/" + l.pathname.slice(1).replace(/&/g, "~and~") +
+    (l.search ? "&" + l.search.slice(1).replace(/&/g, "~and~") : "") +
+    l.hash
+  );
+</script>
+</head>
+<body></body>
+</html>

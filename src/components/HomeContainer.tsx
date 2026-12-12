@@ -1,149 +1,125 @@
-// src/components/HomeContainer.tsx
-import { h } from "preact";
+import { useEffect, useState } from "preact/hooks";
 import { Carousel } from "./Carousel";
 import { CardProduct } from "./CardProduct";
 import { CardPartner } from "./CardPartner";
-import { DivOurService } from "./DivOurService";
-import banner3 from "../assets/carosel/3.jpg";
-import { useEffect, useState } from "preact/hooks";
-import { fetchProductsRandoms } from "../services/ServiceProdutosAfiliadosRandomized";
-import { ProdutoAfiliadoForList } from "../types/TypeProduct";
 import { CardBrand } from "./CardBrand";
+import { DivOurService } from "./DivOurService";
+import { Icon } from "./icons";
+import { fetchProductsRandoms } from "../services/ServiceProdutosAfiliadosRandomized";
+import type { ProdutoAfiliadoForList } from "../types/TypeProduct";
 
 export function HomeContainer() {
+  const [products, setProducts] = useState<ProdutoAfiliadoForList[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  let [products, setProducts] = useState<ProdutoAfiliadoForList[]>([]);
-  let [firstPart, setFirstPart] = useState<ProdutoAfiliadoForList[]>([]);
-  let [secondPart, setSecondPart] = useState<ProdutoAfiliadoForList[]>([]);
-
-  
   useEffect(() => {
-    let data: ProdutoAfiliadoForList[] = [];
-    async function load() {
-      try {
-        data = await fetchProductsRandoms()
-        setProducts(data)
-      } catch (error) {
-        console.log(error);
-      } finally {        
-        let fp = data.slice(0,3); // pega do índice 0 até 2 
-        setFirstPart(fp)
-        let sp = data.slice(-3, 6); // pega do índice 3 até 5
-        setSecondPart(sp)
-        return data
-      }
-    }
-    load();  
+    let alive = true;
+    fetchProductsRandoms()
+      .then((data) => {
+        if (alive) setProducts(data);
+      })
+      .catch(() => {
+        if (alive) setProducts([]);
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
-
-
-  },[]) 
-  // O useEffect com [] roda uma vez quando o componente é montado.
-  // Se a página for recarregada, o componente monta de novo → o efeito dispara novamente.
-  // Isso é o padrão para “executar algo ao carregar a página”.
+  const firstPart = products.slice(0, 3);
+  const secondPart = products.slice(3, 6);
 
   return (
-    <div class="">
-      <div class="container-fluid">
-        <div class="col-12 col-md-12 col-sm-12">
-          <div class="row">
-            <Carousel />
+    <div class="gs-container gs-main">
+      <Carousel />
+
+      <section class="gs-section" aria-labelledby="destaques">
+        <h2 id="destaques">Nossos destaques</h2>
+        <p class="gs-lead">
+          Ofertas selecionadas de todas as categorias, direto das lojas parceiras.
+        </p>
+        {loading ? (
+          <p>Carregando ofertas...</p>
+        ) : firstPart.length === 0 ? (
+          <div class="gs-empty">Nenhuma oferta publicada no momento. Volte em breve.</div>
+        ) : (
+          <div class="gs-grid">
+            {firstPart.map((p) => (
+              <CardProduct
+                key={p.Uuid}
+                id={p.Uuid}
+                title={p.TituloProduto}
+                description={p.CategoriaProduto}
+                categorySlug={p.CategoriaSlug}
+                price={p.PrecoProduto}
+                image={p.LinkImagemProduto}
+              />
+            ))}
           </div>
+        )}
+      </section>
+
+      {secondPart.length > 0 && (
+        <section class="gs-section" aria-labelledby="favoritos">
+          <h2 id="favoritos">Os favoritos</h2>
+          <p class="gs-lead">Produtos em destaque no catálogo de hoje.</p>
+          <div class="gs-grid">
+            {secondPart.map((p) => (
+              <CardProduct
+                key={p.Uuid}
+                id={p.Uuid}
+                title={p.TituloProduto}
+                description={p.CategoriaProduto}
+                categorySlug={p.CategoriaSlug}
+                price={p.PrecoProduto}
+                image={p.LinkImagemProduto}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section class="gs-section" aria-labelledby="marcas">
+        <h2 id="marcas">Produtos de grandes marcas</h2>
+        <p class="gs-lead">Busque ofertas Apple, Motorola e Samsung no catálogo.</p>
+        <div class="gs-brands">
+          <CardBrand brand="Apple" route="/products/q/Apple" />
+          <CardBrand brand="Motorola" route="/products/q/Motorola" />
+          <CardBrand brand="Samsung" route="/products/q/Samsung" />
         </div>
+      </section>
 
-        <div class="row">
-          <h3> 🔥 Nossos destaques</h3>
-          <h4>Confira três ofertas selecionadas especialmente para você, direto das melhores lojas online!</h4>
-          {firstPart.map((fpr) => (            
-          <CardProduct
-            key={fpr.Uuid}
-            id={fpr.Uuid}
-            title={fpr.TituloProduto}
-            description={fpr.CategoriaProduto}
-            image={fpr.LinkImagemProduto}
-          />
-          ))}
+      <section class="gs-section" aria-labelledby="parceiros">
+        <h2 id="parceiros">
+          <Icon name="escudo" size={24} /> Somos afiliados de grandes lojas
+        </h2>
+        <p class="gs-lead">
+          Reunimos ofertas de e-commerces reconhecidos e confiáveis, para que você
+          encontre tudo em um só lugar. Ao clicar em nossos links, você é direcionado
+          diretamente para as lojas parceiras, garantindo segurança e praticidade na
+          sua compra.
+        </p>
+        <div class="gs-partners">
+          <CardPartner partner="shopee" />
+          <CardPartner partner="lomadee" />
+          <CardPartner partner="awin" />
         </div>
-        <hr />
+      </section>
 
-        <div class="row">
-          <h3> ⭐ Os favoritos</h3>
-          <h4>Confira os produtos mais clicados e desejados pelos nossos usuários, direto das melhores lojas online!</h4>
-          {secondPart.map((spr) => (            
-          <CardProduct
-            key={spr.Uuid}
-            id={spr.Uuid}
-            title={spr.TituloProduto}
-            description={spr.CategoriaProduto}
-            image={spr.LinkImagemProduto}
-          />
-          ))}
+      <section class="gs-section" aria-labelledby="servicos">
+        <h2 id="servicos">O que oferecemos</h2>
+        <div class="gs-services">
+          <DivOurService icon="busca" title="Variedade em um só lugar" text="Compare ofertas de diversas lojas online confiáveis, reunidas em um só espaço." />
+          <DivOurService icon="escudo" title="Privacidade garantida" text="Navegue sem cookies de rastreamento ou coleta invasiva de dados." />
+          <DivOurService icon="sino" title="Sem spam" text="Mostramos apenas ofertas relevantes, sem excesso de mensagens ou e-mails indesejados." />
+          <DivOurService icon="lua" title="Modo escuro disponível" text="Experiência confortável para os olhos, com design moderno e acessível." />
+          <DivOurService icon="proibido" title="Sem anúncios invasivos" text="Ambiente limpo e focado apenas nos produtos que você procura." />
+          <DivOurService icon="sino" title="Sem pop-ups ou notificações" text="Navegue sem interrupções, com total tranquilidade." />
         </div>
-        <hr />
-
-        <div class="row">
-          <h3> ⭐ Veja produtos de grandes marcas </h3>
-          <h4>Explore os favoritos dos nossos usuários: Apple, Motorola e Samsung. Três gigantes da tecnologia com ofertas imperdíveis!</h4>
-
-          <CardBrand image="src/assets/brands/apple.jpg" route={`/products/q/Apple`}/>
-          <CardBrand image="src/assets/brands/moto.jpg" route={`/products/q/Motorola`}/>
-          <CardBrand image="src/assets/brands/sam.jpg" route={`/products/q/Samsung`}/>
-        </div>
-        <hr />
-        
-        <div class="row">
-          <h3> 🤝 Somos afiliados de grandes lojas</h3>
-          <h4>
-            Reunimos ofertas de e‑commerces reconhecidos e confiáveis, para que você encontre tudo em um só lugar. Ao clicar em nossos links, você é direcionado diretamente para as lojas parceiras, garantindo segurança e praticidade na sua compra.
-          </h4>
-
-          <CardPartner image="./src/assets/partners/5.jpg" />
-          <CardPartner image="./src/assets/partners/8.jpg" />
-          <CardPartner image="./src/assets/partners/9.jpg" />
-        </div>
-        <hr />
-
-<div class="row">
-  <h2> O que oferecemos </h2>
-
-  <DivOurService
-    emoji="🔎"
-    title="Variedade em um só lugar"
-    text="Compare ofertas de diversas lojas online confiáveis, reunidas em um só espaço"
-  />
-
-  <DivOurService
-    emoji="🛡️"
-    title="Privacidade garantida"
-    text="Navegue sem cookies de rastreamento ou coleta invasiva de dados"
-  />
-
-  <DivOurService
-    emoji="📭"
-    title="Sem spam"
-    text="Mostramos apenas ofertas relevantes, sem excesso de mensagens ou e-mails indesejados"
-  />
-
-  <DivOurService
-    emoji="🌙"
-    title="Modo escuro disponível"
-    text="Experiência confortável para os olhos, com design moderno e acessível"
-  />
-
-  <DivOurService
-    emoji="🚫"
-    title="Sem anúncios invasivos"
-    text="Ambiente limpo e focado apenas nos produtos que você procura"
-  />
-
-  <DivOurService
-    emoji="🔕"
-    title="Sem pop-ups ou notificações"
-    text="Navegue sem interrupções, com total tranquilidade"
-  />
-</div>
-
-      </div>
+      </section>
     </div>
   );
 }

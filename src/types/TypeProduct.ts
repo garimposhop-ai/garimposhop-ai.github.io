@@ -11,6 +11,7 @@ export type ProdutoAfiliadoForList = {
   PrecoProduto: number;
   LinkImagemProduto: string;
   CategoriaProduto: string;
+  CategoriaSlug: string;
   IdOrigemPlataformaProduto: string;
   Ativo: boolean;
   CreatedAt: string;
@@ -28,9 +29,10 @@ export type ProdutoAfiliadoForDetail = {
   LinkImagemProduto: string;
   LinkAfiliadoProduto: string;
   CategoriaProduto: string;
+  CategoriaSlug: string;
   IdOrigemPlataformaProduto: string;
   Ativo: boolean;
-  CreatedAt: string; // ou string, se vier da API como ISO
-  UpdatedAt: string; // idem
+  CreatedAt: string;
+  UpdatedAt: string;
   Comissao: number;
 };

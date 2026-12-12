@@ -2,18 +2,37 @@
 <html lang="pt-BR">
 	<head>
 		<meta charset="UTF-8" />
-		<link rel="icon" type="image/jpeg" href="/logo.jpg" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" href="/logo.svg" />
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<meta name="color-scheme" content="light dark" />
+		<meta name="color-scheme" content="dark light" />
+		<meta name="theme-color" content="#0b1220" />
 		<meta name="description" content="Garimpo Shop AI — curadoria inteligente de produtos verificados, ofertas de afiliados de todas as categorias. Instagram/Threads @garimposhop_ai" />
 		<meta property="og:title" content="Garimpo Shop AI" />
-		<meta property="og:description" content="Curadoria inteligente de produtos verificados — todas as categorias." />
+		<meta property="og:description" content="Curadoria inteligente de produtos verificados — ofertas de todas as categorias." />
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content="https://garimposhop-ai.github.io/" />
-		<!-- [GARIMPO SHOP] GA4/GTM/Meta Pixel/AdSense proprios pendentes: nao reutilizar IDs do [GARIMPO]. -->
+		<meta property="og:image" content="https://garimposhop-ai.github.io/og-image.png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image" content="https://garimposhop-ai.github.io/og-image.png" />
+		<!-- [GARIMPO SHOP] GA4/GTM/Meta Pixel/AdSense proprios pendentes: nao reutilizar IDs de outro projeto. -->
 		<title>Garimpo Shop AI — ofertas de todas as categorias</title>
-		<script type="module" crossorigin src="/assets/index.vtrSRweQ.js"></script>
-		<link rel="stylesheet" crossorigin href="/assets/index.B04qDQ3p.css">
+		<script>
+			// Restaura a rota SPA vinda do 404.html do GitHub Pages
+			// (ex.: /?/products/beleza -> /products/beleza).
+			(function (l) {
+				if (l.search[1] === "/") {
+					var decoded = l.search.slice(1).split("&").map(function (s) {
+						return s.replace(/~and~/g, "&");
+					}).join("?");
+					window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+				}
+			})(window.location);
+		</script>
+		<script type="module" crossorigin src="/assets/index.C2a3_UUy.js"></script>
+		<link rel="stylesheet" crossorigin href="/assets/index.Ci8O94-U.css">
 	</head>
 	<body>
 		<div id="app"></div>

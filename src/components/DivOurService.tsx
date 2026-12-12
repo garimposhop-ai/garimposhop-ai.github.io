@@ -1,15 +1,18 @@
+import { Icon } from "./icons";
+
 interface ServiceProps {
-  emoji: string;
+  icon: string;
   title: string;
   text: string;
 }
 
-export function DivOurService({ emoji, title, text }: ServiceProps) {
+export function DivOurService({ icon, title, text }: ServiceProps) {
   return (
-    <div class="col-12 col-md-12 mb-4">
-      <h4 class="mt-2">
-        {emoji} {title}
-      </h4>
+    <div class="gs-service">
+      <h3>
+        <Icon name={icon} size={22} />
+        {title}
+      </h3>
       <p>{text}</p>
     </div>
   );

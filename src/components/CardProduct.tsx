@@ -1,26 +1,33 @@
-// src/components/ProductCard.tsx
-import { h } from "preact";
+import { Icon } from "./icons";
 
 interface ProductProps {
   id: string;
   title: string;
   description: string;
+  categorySlug?: string;
+  price?: number;
   image: string;
 }
 
-export function CardProduct({ id, title, description, image }: ProductProps) {
+export function CardProduct({ id, title, description, categorySlug, price, image }: ProductProps) {
   return (
-    <div class="col-md-4 col-sm-4 mb-2">
-      <div class="card">
-        <img src={image} class="card-img-top" width="90px" height="325px" />
-        <div class="card-body">
-          <h5 class="card-title">{title}</h5>
-          <p class="card-text">{description}</p>
-          <a href={`/view-product/${id}`} class="btn btn-primary">
-            Ver detalhes
-          </a>
-        </div>
+    <article class="gs-card">
+      <img src={image} alt={`Foto do produto: ${title}`} loading="lazy" />
+      <div class="gs-card-body">
+        <h3 class="gs-card-title">{title}</h3>
+        <span class="gs-card-cat">
+          <Icon name={categorySlug ?? "geral"} size={16} />
+          {description}
+        </span>
+        {typeof price === "number" && price > 0 && (
+          <p class="gs-price">
+            {price.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
+          </p>
+        )}
+        <a href={`/view-product/${id}`} class="gs-btn" aria-label={`Ver detalhes de ${title}`}>
+          Ver detalhes
+        </a>
       </div>
-    </div>
+    </article>
   );
 }

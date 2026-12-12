@@ -10,16 +10,12 @@ import { Home } from "./pages/Home/index.jsx";
 import { NotFound } from "./pages/_404.jsx";
 
 import "bootstrap/dist/css/bootstrap.min.css";
-//import 'bootstrap/dist/js/bootstrap.bundle.min.js';
-import "bootstrap/dist/css/bootstrap.min.css";
-//import "bootstrap/dist/js/bootstrap.bundle.min.js";
 
 
 
 import "./style.css";
 import "./webapp.css";
 
-import { ListProducts } from "./pages/Products/ListProducts.js";
 import { ViewProduct } from "./pages/Product/ViewProduct.js";
 import { ListProdutosAfiliadosPorCategoriaRender } from "./pages/Products/ListProdutosAfiliadosPorCategoriaRender.js";
 import { ListProdutosAfiliadosPorTituloRender } from "./pages/Products/ListProdutosAfiliadosPorTituloRender.js";
@@ -60,9 +56,9 @@ export function App() {
 }
 
 if (typeof window !== "undefined") {
-  hydrate(<App />, document.getElementById("app"));
+  hydrate(<App />, document.getElementById("app")!);
 }
 
-export async function prerender(data) {
+export async function prerender(data: Record<string, unknown>) {
   return await ssr(<App {...data} />);
 }

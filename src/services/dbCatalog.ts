@@ -1,6 +1,7 @@
 // [GARIMPO SHOP] Catalogo estatico: produtos vem do db.json publicado pela
 // cadeia DEN/DEV (sem recuperacao de produtos via API no navegador).
 import { ProdutoAfiliadoForDetail } from "../types/TypeProduct";
+import { deriveCategory, slugify } from "../categories";
 
 type DbProduto = Record<string, unknown>;
 
@@ -17,16 +18,22 @@ function mapProduto(p: DbProduto, i: number): ProdutoAfiliadoForDetail {
     for (const k of ks) if (typeof p[k] === "number") return p[k] as number;
     return 0;
   };
+  const titulo = str("TituloProduto", "nome", "titulo");
+  const categoriaBruta = str("CategoriaProduto", "categoria", "category") || "geral";
+  // db.json hoje traz categoria generica ("geral"): deriva do titulo no
+  // front, sem alterar o db.json. Categoria fina depende do DEN.
+  const derivada = deriveCategory(categoriaBruta, titulo);
   return {
     Id: num("Id", "id") || i + 1,
     Uuid: str("Uuid", "id", "slug") || String(i + 1),
     UserModelID: 0,
-    TituloProduto: str("TituloProduto", "nome", "titulo"),
+    TituloProduto: titulo,
     DescricaoProduto: str("DescricaoProduto", "descricao_curta", "descricao"),
     PrecoProduto: num("PrecoProduto", "preco"),
     LinkImagemProduto: str("LinkImagemProduto", "imagem", "image"),
     LinkAfiliadoProduto: str("LinkAfiliadoProduto", "link_afiliado", "link"),
-    CategoriaProduto: str("CategoriaProduto", "categoria", "category") || "geral",
+    CategoriaProduto: derivada?.label ?? categoriaBruta,
+    CategoriaSlug: derivada?.slug ?? slugify(categoriaBruta),
     IdOrigemPlataformaProduto: str("IdOrigemPlataformaProduto", "marketplace"),
     Ativo: p["Ativo"] !== false && p["em_estoque"] !== false,
     CreatedAt: str("CreatedAt"),

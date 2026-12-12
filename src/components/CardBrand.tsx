@@ -1,25 +1,11 @@
-// src/components/PartnerCard.tsx
-import { h } from "preact";
-import { Link } from "preact-router";
-
-interface BrandProps {
-  image: string;
-  route: string;
-}
-
-export function CardBrand({ image, route }: BrandProps) {
+// Wordmark tipografico proprio da marca buscada (sem imagem/logo oficial).
+export function CardBrand({ brand, route }: { brand: string; route: string }) {
   return (
-    <div class="col-md-4 col-sm-4 mb-1">
-      <div class="card-img p-0">
-        {/* Imagem circular centralizada */}
-        <Link href={route}>
-          <img
-            src={image}
-            class="card-img-top"
-            style="width: 250px; height: 50px; object-fit: cover;"
-          />
-        </Link>
-      </div>
-    </div>
+    <a class="gs-brand-card" href={route} aria-label={`Buscar ofertas ${brand}`}>
+      <span>
+        {brand}
+        <small>ver ofertas</small>
+      </span>
+    </a>
   );
 }

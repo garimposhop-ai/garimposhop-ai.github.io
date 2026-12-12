@@ -1,4 +1,154 @@
-#header {
-  background-color: black;
-  margin-bottom: 250px;
+/* [GARIMPO SHOP] Layout centralizado: tudo dentro de .gs-container
+   (largura maxima + margens automaticas), header/busca/categorias/
+   carrossel/cards/footer alinhados ao centro, sem estourar viewport. */
+.gs-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  box-sizing: border-box;
+}
+
+.gs-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: #0b1220;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.gs-header-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 0 10px;
+  flex-wrap: wrap;
+}
+
+.gs-header-logo {
+  display: inline-flex;
+  text-decoration: none;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.gs-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.gs-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  color: #f8fafc;
+  white-space: nowrap;
+}
+
+.gs-logo-text strong {
+  font-size: 1.3rem;
+  letter-spacing: 0.01em;
+}
+
+.gs-logo-text small {
+  color: #94a3b8;
+  font-size: 0.78rem;
+}
+
+.gs-logo-shop { color: #fbbf24; }
+.gs-logo-ai { color: #38bdf8; }
+
+.gs-search {
+  display: flex;
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: 640px;
+  margin-inline-start: auto;
+}
+
+.gs-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  border-right: 0;
+  border-radius: 10px 0 0 10px;
+  background: #111827;
+  color: #f8fafc;
+  font-size: 1rem;
+}
+
+.gs-search-input::placeholder { color: #94a3b8; }
+.gs-search-input:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 1px;
+}
+
+.gs-search-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 46px;
+  padding: 0 18px;
+  border: 1px solid #d97706;
+  border-radius: 0 10px 10px 0;
+  background: #f59e0b;
+  color: #111827;
+  font-weight: 700;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.gs-search-btn:hover { background: #fbbf24; }
+.gs-search-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 1px;
+}
+
+.gs-shortcuts {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 4px 0 10px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.gs-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  border-radius: 999px;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.gs-shortcut:hover,
+.gs-shortcut:focus-visible {
+  background: rgba(56, 189, 248, 0.16);
+  color: #ffffff;
+}
+
+.gs-shortcut svg { color: #fbbf24; }
+
+/* Mobile-first: logo centralizada e busca em largura total no celular. */
+.gs-header-logo { justify-content: center; }
+.gs-search { max-width: none; margin-inline-start: 0; width: 100%; }
+.gs-search-btn { min-height: 46px; min-width: 48px; justify-content: center; }
+.gs-search-btn-text { display: none; }
+.gs-logo-text strong { font-size: 1.15rem; }
+
+@media (min-width: 900px) {
+  .gs-search { flex: 1 1 320px; }
+  .gs-header-logo { justify-content: flex-start; }
+  .gs-search { max-width: 640px; margin-inline-start: auto; width: auto; }
+  .gs-search-btn-text { display: inline; }
+  .gs-logo-text strong { font-size: 1.3rem; }
 }

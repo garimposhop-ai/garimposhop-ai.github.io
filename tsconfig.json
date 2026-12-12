@@ -65,7 +65,7 @@
 
     // Inclui tipos do Vite para suportar importações especiais (ex.: import.meta.env)
     "types": ["vite/client"],
-    "typeRoots": ["./src/types", "./node_modules/@types"]
+    "typeRoots": ["./src/types", "./node_modules/@types", "./node_modules"]
   },
 
   // Define quais arquivos/pastas o TS deve incluir na checagem

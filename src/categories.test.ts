@@ -1,0 +1,81 @@
+import { describe, expect, it } from "vitest";
+import {
+  deriveCategory,
+  filterProducts,
+  resolveCategory,
+} from "./categories";
+
+// Titulos reais do db.json servido em 2026-12-12 (categoria "geral").
+const REAL_TITLES: Array<[string, string]> = [
+  ["Tênis masculino, tenis cano baixo masculino, tênis sola baixa", "vestuario"],
+  ["sling alça para bolsa alça para bolsa transversal alça corrente para bolsa", "vestuario"],
+  ["Relogio masculino LIGE relógio esportivo relógio de quartzo", "joias-relogios"],
+  ["Tapete Air Fryer Anti Aderente De Silicone Para Air Fryers", "casa"],
+  ["Celular Nokia 150 4G Celular De Botão Celular Para Idoso", "celulares"],
+  ["Perfume Natura Homem Sagaz Perfume masculino", "beleza"],
+  ["Air Fryer 6.5L / Forno Elétrico 3 em 1 Fritadeira Elétrica", "eletrodomesticos"],
+  ["Caminhão Cegonheiro com 4 Carrinhos pick-up Brinquedo infantil", "brinquedos"],
+  ["Jogo de Panelas 5 pçs Color + Panela de Pressão 4,5 Litros", "casa"],
+  ["Bolsa de crochê /bolsa de crochê moderno/bolsa moda", "vestuario"],
+];
+
+describe("deriveCategory com categoria generica do db.json", () => {
+  it.each(REAL_TITLES)("deriva %s -> %s", (title, slug) => {
+    expect(deriveCategory("geral", title)?.slug).toBe(slug);
+    expect(deriveCategory("tech", title)?.slug).toBe(slug);
+  });
+
+  it("respeita categoria especifica do db.json", () => {
+    expect(deriveCategory("Beleza e Cuidado Pessoal", "qualquer")?.slug).toBe("beleza");
+  });
+
+  it("nao inventa categoria quando nada casa", () => {
+    expect(deriveCategory("geral", "Produto misterioso xyz")).toBeNull();
+  });
+});
+
+describe("resolveCategory (rotas antigas e slugs)", () => {
+  it("aceita nome longo antigo, slug e label", () => {
+    expect(resolveCategory("Beleza e Cuidado Pessoal")?.slug).toBe("beleza");
+    expect(resolveCategory("beleza")?.slug).toBe("beleza");
+    expect(resolveCategory("Calçados, Roupas e Bolsas")?.slug).toBe("vestuario");
+    expect(resolveCategory("Joias e Relógios")?.slug).toBe("joias-relogios");
+    expect(resolveCategory("Pet Shop")?.slug).toBe("pet");
+  });
+
+  it("categoria generica nao resolve", () => {
+    expect(resolveCategory("geral")).toBeNull();
+    expect(resolveCategory("")).toBeNull();
+  });
+});
+
+describe("filterProducts categoria + busca combinadas", () => {
+  const products = REAL_TITLES.map(([title], i) => {
+    const cat = deriveCategory("geral", title);
+    return {
+      TituloProduto: title,
+      CategoriaProduto: cat?.label ?? "Geral",
+      CategoriaSlug: cat?.slug ?? "geral",
+      id: i,
+    };
+  });
+
+  it("filtra por categoria derivada", () => {
+    expect(filterProducts(products, { category: "vestuario" })).toHaveLength(3);
+    expect(filterProducts(products, { category: "Casa, Móveis e Decoração" })).toHaveLength(2);
+  });
+
+  it("categoria sem produto retorna vazio (estado vazio honesto)", () => {
+    expect(filterProducts(products, { category: "agro" })).toHaveLength(0);
+  });
+
+  it("busca dentro da categoria, sem acento", () => {
+    expect(
+      filterProducts(products, { category: "vestuario", query: "bolsa" }),
+    ).toHaveLength(2);
+    expect(
+      filterProducts(products, { category: "casa", query: "bolsa" }),
+    ).toHaveLength(0);
+    expect(filterProducts(products, { query: "relogio" })).toHaveLength(1);
+  });
+});

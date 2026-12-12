@@ -1,11 +1,8 @@
 import { loadCatalog, shuffle } from "./dbCatalog";
+import { filterProducts } from "../categories";
 
-// [GARIMPO SHOP] antes: GET na API de recomendados. Agora: db.json.
+// [GARIMPO SHOP] Recomendados da mesma categoria (slug ou label).
 export async function fetchProductsRecommendatedByCategory(category: string) {
   const all = await loadCatalog();
-  return shuffle(
-    all.filter(
-      (p) => p.CategoriaProduto.toLowerCase() === category.toLowerCase(),
-    ),
-  );
+  return shuffle(filterProducts(all, { category }));
 }

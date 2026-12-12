@@ -1,129 +1,76 @@
 import { useEffect, useState } from "preact/hooks";
-import { Link } from "preact-router/match";
-import { fetchProductsByCategory } from "../../services/ServiceProdutosAfiliadosByCategory";
+import { useLocation } from "preact-iso";
 import { Header } from "../../components/Header";
-import { ProdutoAfiliadoForList } from "../../types/TypeProduct";
-
-type CategoryParameter = {
-  category: string;
-};
+import { Icon } from "../../components/icons";
+import { ProductGrid } from "./ProductGrid";
+import { categoryLabel, resolveCategory } from "../../categories";
+import { fetchProductsByCategory } from "../../services/ServiceProdutosAfiliadosByCategory";
+import type { ProdutoAfiliadoForList } from "../../types/TypeProduct";
 
 export function ListProdutosAfiliadosPorCategoriaRender({
   category,
-}: CategoryParameter) {
-  let [category_prop, setCategory] = useState(category);
-  let [products, setProducts] = useState<ProdutoAfiliadoForList[]>([]);
+}: {
+  category: string;
+}) {
+  const { url } = useLocation();
+  const query = new URLSearchParams(url.split("?")[1] ?? "").get("q") ?? "";
+  const [products, setProducts] = useState<ProdutoAfiliadoForList[]>([]);
   const [loading, setLoading] = useState(true);
-  let [page, setPage] = useState(1);
-  let [size, setSize] = useState(10);
+  const cat = resolveCategory(category);
+  const label = cat?.label ?? categoryLabel(category);
 
-  /*
-    o useEffect já observa page e dispara o load sempre que ele muda.
-    */
   useEffect(() => {
-    async function load() {
-      setLoading(true);
-      try {
-        let data = await fetchProductsByCategory(category, page, size);
-        setProducts((prev) => [...prev, ...data]);
-      } catch (error) {
-        console.log(error);
-      } finally {
-        setLoading(false);
-      }
-    }
-    load();
-  }, [page, size, category]);
-
-  /* QUANDO A CATEGORIA MUDAR, RESETA LISTA E PAGINAÇAO */
-  useEffect(() => {
-    setProducts([]);
-    setPage(1);
-  }, [category]);
-
-  /* SCROLL INFINITO, E CARREGAMENTO DE PRODUTOS VIA PAGINACAO */
-  useEffect(() => {
-    function handleScrollPage() {
-if (typeof window !== "undefined") {
-      const nearBottomPage =
-        window.innerHeight + window.scrollY >= document.body.offsetHeight - 200;
-      if (nearBottomPage && !loading) {
-        // usa forma funcional para garantir incremento correto
-        setPage((prev) => prev + 1); // incrementa
-      }
-    }
-  }
-if (typeof window !== "undefined") {
-    window.addEventListener("scroll", handleScrollPage);
-    return () => removeEventListener("scroll", handleScrollPage);
-}
-  }, [loading]);
+    let alive = true;
+    setLoading(true);
+    fetchProductsByCategory(category, 1, 200, query)
+      .then((data) => {
+        if (alive) setProducts(data);
+      })
+      .catch(() => {
+        if (alive) setProducts([]);
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [category, query]);
 
   return (
-    <div class="container container-fluid">
-      {/* Header global com menu e busca */}
+    <>
       <Header />
-
-      <div class="">
-        <div class="container-fluid">
-          <div class="col-12 col-md-12 col-sm-12">
-            <div class="row">
-              {category != undefined && category != "" && (
-                <h2>{category}</h2>
-
-                /*<p>Filtro por categoria: {category}</p>
-                 */
-              )}
-
-              {/* GRID DE CARDS */}
-              <div class="container mt-4">
-                <div class="row">
-                  {products.map((product) => (
-                    <div class="col-12 col-md-4 mb-3">
-                      <div class="card h-100">
-                        {/* Imagem do produto */}
-                        <img
-                          src={product.LinkImagemProduto}
-                          class="card-img-top"
-                          alt={product.TituloProduto}
-                          style={{ objectFit: "cover", height: "220px" }}
-                        />
-                        <div class="card-body d-flex flex-column">
-                          {/* Título */}
-                          <h5 class="card-title text-truncate">
-                            {product.TituloProduto}
-                          </h5>
-
-                          {/* Categoria */}
-                          <p class="text-muted mb-2">
-                            <small>{product.CategoriaProduto}</small>
-                          </p>
-
-                          {/* Preço */}
-                          <p class="card-text fs-5 fw-bold text-success mb-3">
-                            R$ {product.PrecoProduto.toFixed(2)}
-                          </p>
-
-                          {/* Botão de ação */}
-                          <Link
-                            href={`/view-product/${product.Uuid}`}
-                            class="btn btn-primary mt-auto"
-                          >
-                            Ver detalhes
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              {/* GRID DE CARDS */}
-
-              {loading && <p>Carregando mais produtos...</p>}
-            </div>
+      <div class="gs-container gs-main">
+        <h1>
+          <Icon name={cat?.slug ?? "geral"} size={28} /> {label}
+        </h1>
+        {query && (
+          <p>
+            Busca dentro de {label}: <strong>“{query}”</strong>{" "}
+            <a href={`/products/${cat?.slug ?? category}`}>limpar busca</a>
+          </p>
+        )}
+        {loading ? (
+          <p>Carregando produtos...</p>
+        ) : products.length === 0 ? (
+          <div class="gs-empty" role="status">
+            <p>
+              Nenhuma oferta de {label}
+              {query ? ` para “${query}”` : ""} no catálogo de hoje.
+            </p>
+            <p>
+              <a href="/">Ver todas as ofertas</a>
+            </p>
           </div>
-        </div>
+        ) : (
+          <>
+            <p>
+              {products.length} {products.length === 1 ? "oferta encontrada" : "ofertas encontradas"}
+            </p>
+            <ProductGrid products={products} />
+          </>
+        )}
       </div>
-    </div>
+    </>
   );
 }

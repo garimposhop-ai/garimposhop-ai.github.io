@@ -1,15 +1,12 @@
 import { loadCatalog, paginate } from "./dbCatalog";
+import { filterProducts } from "../categories";
 
-// [GARIMPO SHOP] antes: POST na API por titulo. Agora: busca no db.json.
+// [GARIMPO SHOP] Busca textual no db.json, sem acento/caixa.
 export async function fetchProductsByTitle(
   title_like: string,
   page: number,
   size: number,
 ) {
   const all = await loadCatalog();
-  const q = title_like.toLowerCase();
-  const filtered = all.filter((p) =>
-    p.TituloProduto.toLowerCase().includes(q),
-  );
-  return paginate(filtered, page, size);
+  return paginate(filterProducts(all, { query: title_like }), page, size);
 }
