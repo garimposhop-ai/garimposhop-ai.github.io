@@ -1,0 +1,48 @@
+{
+  "name": "garimposhop-ai-spa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --check src",
+    "format:fix": "prettier --write src",
+    "lint": "eslint src --ext .ts,.tsx,.jsx",
+    "audit": "snyk test",
+    "audit:bun": "bun audit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "clean": "rimraf dist",
+    "analyze": "vite build --mode analyze",
+    "serve": "serve dist -l 4173",
+    "check": "bun run lint && bun run typecheck && bun run test"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "preact": "^10.29.8",
+    "preact-iso": "^2.12.2",
+    "preact-render-to-string": "^6.8.4",
+    "preact-router": "^4.1.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/bootstrap": "^5.2.11",
+    "eslint": "^9.39.5",
+    "eslint-config-preact": "^2.0.0",
+    "eslint-plugin-security": "^3.0.1",
+    "eslint-plugin-unused-imports": "^4.4.1",
+    "prettier": "^3.10.2",
+    "rimraf": "^6.1.4",
+    "serve": "^14.2.8",
+    "snyk": "^1.1309.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vite-imagetools": "^9.0.3",
+    "vite-plugin-compression": "^0.5.1",
+    "vitest": "^4.1.12"
+  },
+  "description": "Garimpo Shop AI \u2014 SPA de ofertas de afiliados de todas as categorias, produtos via db.json estatico"
+}

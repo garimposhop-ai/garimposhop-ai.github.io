@@ -1,0 +1,7 @@
+#homeCarousel {
+  width: 1250px;
+  height: 900px;
+  margin-top: 400px;
+  padding: 20px; /* altura fixa */
+  object-fit: cover; /* ajusta a imagem sem distorcer */
+}

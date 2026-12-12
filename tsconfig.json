@@ -1,0 +1,76 @@
+{
+  "compilerOptions": {
+    // Define a versão alvo do JavaScript que o TypeScript vai gerar
+    "target": "ES2020",
+
+    // Define o sistema de módulos usado (ESNext é ideal para Vite)
+    "module": "ESNext",
+
+    // Diz ao TS como resolver módulos; "bundler" é otimizado para bundlers modernos como Vite
+    "moduleResolution": "bundler",
+
+    // Não gerar arquivos .js na saída (apenas checar tipos)
+    "noEmit": true,
+
+    // Permite que arquivos .js sejam incluídos no projeto
+    "allowJs": true,
+
+    // Faz o TS checar tipos também em arquivos .js
+    "checkJs": false,
+
+    /* ⚛️ Configuração específica para Preact */
+    // Ativa o modo JSX automático (não precisa importar h)
+    "jsx": "react-jsx",
+
+    // Diz ao compilador que o runtime JSX vem do Preact
+    "jsxImportSource": "preact",
+
+    // Ignora checagem de tipos em libs externas (mais rápido, menos erros falsos)
+    "skipLibCheck": true,
+
+    // Redireciona imports de "react" e "react-dom" para "preact/compat"
+    // Isso permite usar bibliotecas feitas para React dentro de um projeto Preact
+    "paths": {
+      "react": ["./node_modules/preact/compat/"],
+      "react-dom": ["./node_modules/preact/compat/"]
+    },
+
+    /* 🔧 Recomendações extras para qualidade e compatibilidade */
+    // Ativa modo estrito (mais verificações de tipo, evita erros sutis)
+    "strict": true,
+
+    // Garante consistência em nomes de arquivos (case-sensitive)
+    "forceConsistentCasingInFileNames": true,
+
+    // Proíbe variáveis sem tipo explícito (evita "any" implícito)
+    "noImplicitAny": true,
+
+    // Erro se houver variáveis locais não usadas
+    "noUnusedLocals": true,
+
+    // Erro se houver parâmetros de função não usados
+    "noUnusedParameters": true,
+
+    // Gera source maps para facilitar debugging no navegador
+    "sourceMap": true,
+
+    // Garante que cada arquivo seja tratado como módulo isolado
+    "isolatedModules": true,
+
+    // Permite importar arquivos JSON diretamente
+    "resolveJsonModule": true,
+
+    // Melhora compatibilidade com libs CommonJS
+    "esModuleInterop": true,
+
+    // Inclui tipos do Vite para suportar importações especiais (ex.: import.meta.env)
+    "types": ["vite/client"],
+    "typeRoots": ["./src/types", "./node_modules/@types"]
+  },
+
+  // Define quais arquivos/pastas o TS deve incluir na checagem
+  "include": [
+    "src", // código da aplicação
+   // "node_modules/vite/client.d.ts" // tipos do Vite
+  ]
+}

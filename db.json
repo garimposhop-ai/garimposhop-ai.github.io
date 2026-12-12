@@ -1,0 +1,9 @@
+{
+  "site": "Garimpo Shop AI",
+  "site_url": "https://garimposhop-ai.github.io/",
+  "nicho": "todas as categorias",
+  "atualizado_em": null,
+  "_aviso": "db.json inicial vazio da replicacao [GARIMPO SHOP] 2026-12-12; a cadeia DEN/DEV publica os produtos aqui (db.json, docs/db.json, public/db.json).",
+  "tendencias_google_br": [],
+  "produtos": []
+}
