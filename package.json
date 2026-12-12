@@ -38,7 +38,7 @@
     "rimraf": "^6.1.4",
     "serve": "^14.2.8",
     "snyk": "^1.1309.1",
-    "typescript": "^5.9.3",
+    "typescript": "^7.0.2",
     "vite": "^7.3.8",
     "vite-imagetools": "^9.0.3",
     "vite-plugin-compression": "^0.5.1",
