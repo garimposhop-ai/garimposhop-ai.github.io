@@ -312,3 +312,38 @@ img { max-width: 100%; height: auto; }
   .gs-grid > .gs-card { flex-basis: calc((100% - 32px) / 3); }
   .gs-header-top { flex-direction: row; align-items: center; }
 }
+
+/* Footer padrao estrutural marketplace: colunas + parceiros + legal. */
+.gs-footer { text-align: left; padding: 40px 0 0; }
+.gs-footer-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  justify-items: center;
+  text-align: center;
+}
+.gs-footer-col { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.gs-footer-col h2 { font-size: 1rem; margin: 0 0 6px; color: #f8f9fa; }
+.gs-footer-col a { text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
+.gs-footer-brand .gs-logo { justify-content: center; }
+.gs-footer-social { display: flex; flex-direction: column; gap: 4px; }
+.gs-footer-partners {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 10px 22px; margin-top: 32px; padding: 18px 0;
+  border-top: 1px solid rgba(140, 130, 115, 0.13);
+  color: #c8c3bc;
+}
+.gs-footer-legal {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 8px 24px; padding: 16px 0 24px;
+  border-top: 1px solid rgba(140, 130, 115, 0.13);
+  color: #c8c3bc; font-size: 0.9rem; text-align: center;
+}
+.gs-footer-legal nav { display: flex; gap: 18px; }
+.gs-footer-legal a { text-decoration: none; }
+@media (min-width: 900px) {
+  .gs-footer-columns { grid-template-columns: 2fr 1fr 1fr 2fr; justify-items: start; text-align: left; }
+  .gs-footer-col { align-items: flex-start; }
+  .gs-footer-brand .gs-logo { justify-content: flex-start; }
+  .gs-footer-legal { justify-content: space-between; text-align: left; }
+}
