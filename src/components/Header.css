@@ -113,11 +113,20 @@
   gap: 4px;
   overflow-x: auto;
   padding: 4px 0 10px;
+  /* Sem barra visivel, mas rolavel sobre o proprio elemento:
+     touch nativo, roda vertical e arrastar com o mouse
+     (horizontalStripScroll.ts), teclado/foco nos links. */
   scrollbar-width: none;
+  -ms-overflow-style: none;
   -webkit-overflow-scrolling: touch;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .gs-shortcuts::-webkit-scrollbar { display: none; }
+
+.gs-shortcuts.is-dragging { cursor: grabbing; }
 
 .gs-shortcut {
   display: inline-flex;
@@ -129,6 +138,7 @@
   color: #f8f9fa;
   text-decoration: none;
   white-space: nowrap;
+  -webkit-user-drag: none;
 }
 
 .gs-shortcut:hover,
