@@ -81,7 +81,7 @@ export function LogoMark({ size = 44 }: { size?: number }) {
   );
 }
 
-export function Logo({ compact = false }: { compact?: boolean }) {
+export function Logo({ compact = false, tagline = true }: { compact?: boolean; tagline?: boolean }) {
   return (
     <span class="gs-logo">
       <LogoMark size={compact ? 38 : 46} />
@@ -90,7 +90,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
           Garimpo <span class="gs-logo-shop">Shop</span>{" "}
           <span class="gs-logo-ai">AI</span>
         </strong>
-        {!compact && <small>@garimposhop_ai · todas as categorias</small>}
+        {!compact && tagline && <small>@garimposhop_ai · todas as categorias</small>}
       </span>
     </span>
   );
