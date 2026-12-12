@@ -2,8 +2,8 @@
   "site": "Garimpo Shop AI",
   "site_url": "https://garimposhop-ai.github.io/",
   "nicho": "Tech até R$ 10.000",
-  "atualizado_em": "2026-12-12T15:42:15.796Z",
-  "_aviso": "Produtos reais das APIs de Afiliados (Shopee productOfferV2, Lomadee, AliExpress, Awin) em 12/12/2026; preços e links das APIs, a verificar na página do produto (QA). Avaliações não informadas pelas APIs (0). Estoque não informado pelas APIs — verificar na página (em_estoque: true é uma assunção, não uma verificação). | DEV validou 10 produtos em 12/12/2026, 12:42:15. Links de afiliado preservados: 0.",
+  "atualizado_em": "2026-12-12T17:29:37.979Z",
+  "_aviso": "Produtos reais das APIs de Afiliados (Shopee productOfferV2, Lomadee, AliExpress, Awin) em 12/12/2026; preços e links das APIs, a verificar na página do produto (QA). Avaliações não informadas pelas APIs (0). Estoque não informado pelas APIs — verificar na página (em_estoque: true é uma assunção, não uma verificação). | DEV validou 10 produtos em 12/12/2026, 14:29:37. Links de afiliado preservados: 4.",
   "tendencias_google_br": [],
   "produtos": [
     {
@@ -54,6 +54,29 @@
     },
     {
       "id": "shp-003",
+      "nome": "Relogio masculino LIGE relógio esportivo relógio de quartzo data relógio à prova d'água relógios cronógrafo relógios",
+      "slug": "relogio-masculino-lige-relogio-esportivo-relogio-de-quartzo-data-relogio-a-prova",
+      "categoria": "geral",
+      "marketplace": "shopee",
+      "preco": 100.99,
+      "preco_antigo": 360.68,
+      "desconto_pct": 72,
+      "rating": 4.8,
+      "avaliacoes": 0,
+      "em_estoque": true,
+      "destaque_home": true,
+      "imagem": "https://cf.shopee.com.br/file/cd8cf52b173846f3753e88f8e134ac6d",
+      "imagens": [
+        "https://cf.shopee.com.br/file/cd8cf52b173846f3753e88f8e134ac6d"
+      ],
+      "link_afiliado": "https://s.shopee.com.br/7fc70nJht2",
+      "descricao_curta": "Relogio masculino LIGE relógio esportivo relógio de quartzo data relógio à prova d'água relógios cronógrafo relógios — oferta verificada na Shopee, preço no Pix.",
+      "seo_title": "Relogio masculino LIGE relógio esportivo relógio de quartzo  - Garimpo Shop AI",
+      "video_url": null,
+      "video_duracao_seg": null
+    },
+    {
+      "id": "shp-004",
       "nome": "Tapete Air Fryer Anti Aderente De Silicone Para Air Fryers Tapete De Silicone Para Forrar Airfryer Fritadeira Elétrica Sem Óleo",
       "slug": "tapete-air-fryer-anti-aderente-de-silicone-para-air-fryers-tapete-de-silicone-pa",
       "categoria": "geral",
@@ -64,7 +87,7 @@
       "rating": 4.8,
       "avaliacoes": 0,
       "em_estoque": true,
-      "destaque_home": true,
+      "destaque_home": false,
       "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-lt37g28z6oelad",
       "imagens": [
         "https://cf.shopee.com.br/file/br-11134207-7r98o-lt37g28z6oelad"
@@ -76,7 +99,7 @@
       "video_duracao_seg": null
     },
     {
-      "id": "shp-004",
+      "id": "shp-005",
       "nome": "Celular Nokia 150 4G Celular De Botão Celular Para Idoso Celular Com Teclas Grandes Celular Antigo",
       "slug": "celular-nokia-150-4g-celular-de-botao-celular-para-idoso-celular-com-teclas-gran",
       "categoria": "geral",
@@ -95,29 +118,6 @@
       "link_afiliado": "https://s.shopee.com.br/1W1TY5c7NO",
       "descricao_curta": "Celular Nokia 150 4G Celular De Botão Celular Para Idoso Celular Com Teclas Grandes Celular Antigo — oferta verificada na Shopee, preço no Pix.",
       "seo_title": "Celular Nokia 150 4G Celular De Botão Celular Para Idoso Cel - Garimpo Shop AI",
-      "video_url": null,
-      "video_duracao_seg": null
-    },
-    {
-      "id": "shp-005",
-      "nome": "Celular Cat B30 4g Celular para Idoso Tecla Grande Volume Alto A Prova Dagua e Poeira Celular Caterpillar",
-      "slug": "celular-cat-b30-4g-celular-para-idoso-tecla-grande-volume-alto-a-prova-dagua-e-p",
-      "categoria": "geral",
-      "marketplace": "shopee",
-      "preco": 240,
-      "preco_antigo": 240,
-      "desconto_pct": 0,
-      "rating": 4.8,
-      "avaliacoes": 0,
-      "em_estoque": true,
-      "destaque_home": false,
-      "imagem": "https://cf.shopee.com.br/file/br-11134207-820lr-muf9k2w6rj7m1c",
-      "imagens": [
-        "https://cf.shopee.com.br/file/br-11134207-820lr-muf9k2w6rj7m1c"
-      ],
-      "link_afiliado": "https://s.shopee.com.br/1BOd9TdncW",
-      "descricao_curta": "Celular Cat B30 4g Celular para Idoso Tecla Grande Volume Alto A Prova Dagua e Poeira Celular Caterpillar — oferta verificada na Shopee, preço no Pix.",
-      "seo_title": "Celular Cat B30 4g Celular para Idoso Tecla Grande Volume Al - Garimpo Shop AI",
       "video_url": null,
       "video_duracao_seg": null
     },
@@ -169,70 +169,70 @@
     },
     {
       "id": "shp-008",
-      "nome": "conjunto de panelas color, panelas rosa, panelas preta, panelas amarela, panelas vermelha, panelas de aluminio",
-      "slug": "conjunto-de-panelas-color-panelas-rosa-panelas-preta-panelas-amarela-panelas-ver",
+      "nome": "Caminhão Cegonheiro com 4 Carrinhos pick-up Brinquedo infantil Carrinhos pick-up Roma Brinquedos Carreta transportadora Jogo de carrinhos Brinquedo educativo Carretinha com carros Carreta de brinquedo Veículos em miniatura Brinquedo de transporte Presente",
+      "slug": "caminhao-cegonheiro-com-4-carrinhos-pick-up-brinquedo-infantil-carrinhos-pick-up",
       "categoria": "geral",
       "marketplace": "shopee",
-      "preco": 99.9,
-      "preco_antigo": 99.9,
+      "preco": 69.9,
+      "preco_antigo": 69.9,
       "desconto_pct": 0,
-      "rating": 4.5,
+      "rating": 5,
       "avaliacoes": 0,
       "em_estoque": true,
       "destaque_home": false,
-      "imagem": "https://cf.shopee.com.br/file/053911fb55e98ad5997e3716bf6195b8",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-lymh7us8bul107",
       "imagens": [
-        "https://cf.shopee.com.br/file/053911fb55e98ad5997e3716bf6195b8"
+        "https://cf.shopee.com.br/file/br-11134207-7r98o-lymh7us8bul107"
       ],
-      "link_afiliado": "https://s.shopee.com.br/5AulupSu4b",
-      "descricao_curta": "conjunto de panelas color, panelas rosa, panelas preta, panelas amarela, panelas vermelha, panelas de aluminio — oferta verificada na Shopee, preço no Pix.",
-      "seo_title": "conjunto de panelas color, panelas rosa, panelas preta, pane - Garimpo Shop AI",
+      "link_afiliado": "https://s.shopee.com.br/4qHvdadIDx",
+      "descricao_curta": "Caminhão Cegonheiro com 4 Carrinhos pick-up Brinquedo infantil Carrinhos pick-up Roma Brinquedos Carreta transportadora Jogo de carrinhos Brinquedo educativo Carretinha com carros Carreta de brinquedo Veículos em miniatura Brinquedo de transporte Presente — oferta verificada na Shopee, preço no Pix.",
+      "seo_title": "Caminhão Cegonheiro com 4 Carrinhos pick-up Brinquedo infant - Garimpo Shop AI",
       "video_url": null,
       "video_duracao_seg": null
     },
     {
       "id": "shp-009",
-      "nome": "Sofá Casual portátil/sofá dobrável/sofá preguiçoso/cadeira de braço/sofá dobrável inflável",
-      "slug": "sofa-casual-portatil-sofa-dobravel-sofa-preguicoso-cadeira-de-braco-sofa-dobrave",
+      "nome": "Jogo de Panelas 5 pçs Color + Panela de Pressão 4,5 Litros + Fervedor de Leite n 12 + Mini Processador Manual + Espatula (jogo de panela, conjunto de panelas, Kit de panelas, jogo panela)",
+      "slug": "jogo-de-panelas-5-pcs-color-panela-de-pressao-4-5-litros-fervedor-de-leite-n-12-",
       "categoria": "geral",
       "marketplace": "shopee",
-      "preco": 65.99,
-      "preco_antigo": 65.99,
+      "preco": 190.45,
+      "preco_antigo": 190.45,
       "desconto_pct": 0,
-      "rating": 0,
+      "rating": 4.8,
       "avaliacoes": 0,
       "em_estoque": true,
       "destaque_home": false,
-      "imagem": "https://cf.shopee.com.br/file/cn-11134207-820l4-mhrhoisynapu82",
+      "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-lr5yj2jwno6z8f",
       "imagens": [
-        "https://cf.shopee.com.br/file/cn-11134207-820l4-mhrhoisynapu82"
+        "https://cf.shopee.com.br/file/br-11134207-7r98o-lr5yj2jwno6z8f"
       ],
-      "link_afiliado": "https://s.shopee.com.br/W8wMFp4G9",
-      "descricao_curta": "Sofá Casual portátil/sofá dobrável/sofá preguiçoso/cadeira de braço/sofá dobrável inflável — oferta verificada na Shopee, preço no Pix.",
-      "seo_title": "Sofá Casual portátil/sofá dobrável/sofá preguiçoso/cadeira d - Garimpo Shop AI",
+      "link_afiliado": "https://s.shopee.com.br/1BOdGqvaAK",
+      "descricao_curta": "Jogo de Panelas 5 pçs Color + Panela de Pressão 4,5 Litros + Fervedor de Leite n 12 + Mini Processador Manual + Espatula (jogo de panela, conjunto de panelas, Kit de panelas, jogo panela) — oferta verificada na Shopee, preço no Pix.",
+      "seo_title": "Jogo de Panelas 5 pçs Color + Panela de Pressão 4,5 Litros + - Garimpo Shop AI",
       "video_url": null,
       "video_duracao_seg": null
     },
     {
       "id": "shp-010",
-      "nome": "34 AO 44 TENIS MASCULINO,TENIS FEMININO,TENIS DE CAMINHADA,TENIS DE TREINO,TENIS MACIO,TENIS LEVE,TENIS BARATO",
-      "slug": "34-ao-44-tenis-masculino-tenis-feminino-tenis-de-caminhada-tenis-de-treino-tenis",
+      "nome": "Bolsa de crochê /bolsa de crochê moderno/bolsa moda/bolsa verão/Bolsa com alça/ Clutch/ Bolsa tiracolo/Bolsa passeio/Bolsa Balada/ Bolsa tendência/bolsa exclusiva.",
+      "slug": "bolsa-de-croche-bolsa-de-croche-moderno-bolsa-moda-bolsa-verao-bolsa-com-alca-cl",
       "categoria": "geral",
       "marketplace": "shopee",
-      "preco": 49.9,
-      "preco_antigo": 49.9,
-      "desconto_pct": 0,
+      "preco": 59,
+      "preco_antigo": 100,
+      "desconto_pct": 41,
       "rating": 0,
       "avaliacoes": 0,
       "em_estoque": true,
       "destaque_home": false,
-      "imagem": "https://cf.shopee.com.br/file/br-11134207-81ztc-mk1j1sbs8xky60",
+      "imagem": "https://cf.shopee.com.br/file/a9a95af1c7774e807732f36210dae546",
       "imagens": [
-        "https://cf.shopee.com.br/file/br-11134207-81ztc-mk1j1sbs8xky60"
+        "https://cf.shopee.com.br/file/a9a95af1c7774e807732f36210dae546"
       ],
-      "link_afiliado": "https://s.shopee.com.br/7fc6tQNr0L",
-      "descricao_curta": "34 AO 44 TENIS MASCULINO,TENIS FEMININO,TENIS DE CAMINHADA,TENIS DE TREINO,TENIS MACIO,TENIS LEVE,TENIS BARATO — oferta verificada na Shopee, preço no Pix.",
-      "seo_title": "34 AO 44 TENIS MASCULINO,TENIS FEMININO,TENIS DE CAMINHADA,T - Garimpo Shop AI",
+      "link_afiliado": "https://s.shopee.com.br/LpWHJyp8U",
+      "descricao_curta": "Bolsa de crochê /bolsa de crochê moderno/bolsa moda/bolsa verão/Bolsa com alça/ Clutch/ Bolsa tiracolo/Bolsa passeio/Bolsa Balada/ Bolsa tendência/bolsa exclusiva. — oferta verificada na Shopee, preço no Pix.",
+      "seo_title": "Bolsa de crochê /bolsa de crochê moderno/bolsa moda/bolsa ve - Garimpo Shop AI",
       "video_url": null,
       "video_duracao_seg": null
     }
