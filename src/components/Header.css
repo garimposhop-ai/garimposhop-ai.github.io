@@ -199,3 +199,11 @@
   .gs-header-utility-inner > span { display: none; }
   .gs-header-utility nav { justify-content: center; }
 }
+
+/* Logo grafica ao lado do input, inclusive no mobile. */
+.gs-header-top { flex-direction: row; flex-wrap: nowrap; align-items: center; }
+.gs-header-logo { justify-content: flex-start; flex: 0 0 auto; }
+.gs-search { flex: 1 1 auto; width: auto; max-width: 640px; margin-inline-start: 0; }
+@media (min-width: 900px) {
+  .gs-search { margin-inline-start: auto; }
+}
