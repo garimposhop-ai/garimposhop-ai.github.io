@@ -20,7 +20,12 @@ function formatPrice(value: number): string {
 export function Carousel() {
   const [slides, setSlides] = useState<ProdutoAfiliadoForList[]>([]);
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  // Pausa do usuario (botao) separada da pausa transitoria de
+  // hover/foco: focar o controle nao vira o rotulo para "Retomar"
+  // antes do clique; o primeiro clique sempre pausa.
+  const [pausedByUser, setPausedByUser] = useState(false);
+  const [pausedTransient, setPausedTransient] = useState(false);
+  const paused = pausedByUser || pausedTransient;
   const timer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -73,10 +78,14 @@ export function Carousel() {
       class="gs-carousel"
       aria-roledescription="carrossel"
       aria-label="Ofertas em destaque do Garimpo Shop AI"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusIn={() => setPaused(true)}
-      onFocusOut={() => setPaused(false)}
+      onMouseEnter={() => setPausedTransient(true)}
+      onMouseLeave={() => setPausedTransient(false)}
+      onFocusIn={() => setPausedTransient(true)}
+      onFocusOut={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setPausedTransient(false);
+        }
+      }}
     >
       <div
         class="gs-slide"
@@ -122,11 +131,11 @@ export function Carousel() {
         <button
           type="button"
           class="gs-carousel-btn"
-          aria-label={paused ? "Retomar rotação automática" : "Pausar rotação automática"}
-          aria-pressed={paused}
-          onClick={() => setPaused((p) => !p)}
+          aria-label={pausedByUser ? "Retomar rotação automática" : "Pausar rotação automática"}
+          aria-pressed={pausedByUser}
+          onClick={() => setPausedByUser((p) => !p)}
         >
-          <Icon name={paused ? "play" : "pausa"} size={20} />
+          <Icon name={pausedByUser ? "play" : "pausa"} size={20} />
         </button>
         <button
           type="button"

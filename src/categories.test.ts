@@ -43,6 +43,16 @@ describe("resolveCategory (rotas antigas e slugs)", () => {
     expect(resolveCategory("Pet Shop")?.slug).toBe("pet");
   });
 
+  it("alias legado com virgula resolve tambem como slug com hifens", () => {
+    // QA 2026-12-12: rotas legadas retornavam vazio porque a
+    // normalizacao nao removia a virgula do alias guardado.
+    expect(resolveCategory("calcados-roupas-e-bolsas")?.slug).toBe("vestuario");
+    expect(resolveCategory("casa-moveis-e-decoracao")?.slug).toBe("casa");
+    expect(resolveCategory("eletronicos-audio-e-video")?.slug).toBe("eletronicos");
+    expect(resolveCategory("Calçados, Roupas e Bolsas")?.slug).toBe("vestuario");
+    expect(resolveCategory("Casa, Móveis e Decoração")?.slug).toBe("casa");
+  });
+
   it("categoria generica nao resolve", () => {
     expect(resolveCategory("geral")).toBeNull();
     expect(resolveCategory("")).toBeNull();
@@ -63,6 +73,8 @@ describe("filterProducts categoria + busca combinadas", () => {
   it("filtra por categoria derivada", () => {
     expect(filterProducts(products, { category: "vestuario" })).toHaveLength(3);
     expect(filterProducts(products, { category: "Casa, Móveis e Decoração" })).toHaveLength(2);
+    expect(filterProducts(products, { category: "casa-moveis-e-decoracao" })).toHaveLength(2);
+    expect(filterProducts(products, { category: "calcados-roupas-e-bolsas" })).toHaveLength(3);
   });
 
   it("categoria sem produto retorna vazio (estado vazio honesto)", () => {

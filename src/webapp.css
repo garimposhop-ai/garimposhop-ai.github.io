@@ -1,13 +1,168 @@
-/* [GARIMPO SHOP] Tema escuro base. Layout fica em style.css/Header.css. */
 body {
-  color: #e2e8f0;
-  background-color: #020617;
+  color: #fff;
+  background-color: #000;
+}
+
+.dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 0.25rem 1.5rem;
+  clear: both;
+  font-weight: 400;
+  color: #a0a4a8;
+  text-align: inherit;
+  white-space: nowrap;
+  background-color: transparent;
+  border: 0;
+}
+
+.dropdown-item:focus,
+.dropdown-item:hover {
+  color: #fff;
+  text-decoration: none;
+  background-color: transparent;
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
+  color: #fff;
+  color: #fff;
+  text-decoration: none;
+  background-color: transparent;
 }
 
 .card {
-  color: #e2e8f0;
-  background-color: #0f172a;
-  border-color: rgba(148, 163, 184, 0.22);
+  color: #c8c3bc;
+  background-color: rgb(24, 26, 27);
+  border-color: rgba(140, 130, 115, 0.13);
 }
 
-.text-muted { color: #94a3b8 !important; }
+#card-privacidade-dados,
+#card-termo-uso {
+  margin-top: 30px;
+}
+
+.cliente-catalogo-produtos-grid-header {
+  margin-top: 175px;
+}
+
+.card .list-group-item {
+  color: #c8c3bc;
+  background-color: rgb(24, 26, 27);
+  border-color: rgba(140, 130, 115, 0.13);
+}
+
+.card-login {
+  color: #c8c3bc;
+  background-color: rgb(46 51 53);
+  border-color: rgba(140, 130, 115, 0.13);
+}
+
+.page-item.disabled .page-link {
+  background-color: #282323;
+}
+
+.page-link {
+  background-color: rgb(46 51 53);
+  border: 0px;
+}
+
+.page-link:hover {
+  background-color: rgb(53 59 61);
+}
+
+#logo {
+  width: 85px;
+  height: 85px;
+}
+
+#termo {
+  width: 570px;
+}
+
+@media (max-width: 495px) {
+  #a-brand-logo {
+    margin: auto;
+    content-visibility: hidden;
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 495px) {
+  #termo {
+    width: 280px;
+  }
+}
+
+@media (max-width: 475px) {
+  #logo {
+    width: 45px;
+    height: 45px;
+  }
+}
+
+#componente-barra-de-busca {
+  width: 662px;
+  height: 65px;
+}
+
+@media (max-width: 475px) {
+  #componente-barra-de-busca {
+    width: 125px;
+    height: 45px;
+  }
+}
+
+@media (max-width: 575px) {
+  #componente-barra-de-busca {
+    width: 350px;
+    height: 65px;
+  }
+}
+
+@media (min-width: 999px) {
+  #componente-header {
+    margin: auto;
+  }
+}
+
+@media (min-width: 999px) {
+  #componente-barra-de-busca {
+    width: 662px;
+    height: 65px;
+    margin: auto;
+  }
+}
+
+#componente-header {
+  background-color: #000000;
+}
+
+/*
+.carousel-inner {
+    margin-top: 125px;
+    margin-bottom: 125px;
+}*/
+
+#carousel-inner-promocao,
+#carousel-inner-promocao-default {
+  margin-top: 185px;
+  margin-bottom: 10px;
+}
+
+#carrossel-inner-parceiros {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.shortcuts-horizon-list-group-item {
+  background-color: #000;
+}
+
+.shortcuts-horizon-dropdown-item {
+  background-color: #000000f5;
+}
+
+.bg-dark {
+  background-color: #000000 !important;
+}

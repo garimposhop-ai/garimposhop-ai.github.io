@@ -71,12 +71,12 @@ export function LogoMark({ size = 44 }: { size?: number }) {
       focusable="false"
       style="flex:0 0 auto"
     >
-      <rect x="2" y="2" width="60" height="60" rx="14" fill="#111827" />
-      <path d="M22 26h20l-2 22a4 4 0 0 1-4 3.6H28A4 4 0 0 1 24 48z" fill="#f59e0b" />
-      <path d="M27 26v-3a5 5 0 0 1 10 0v3" fill="none" stroke="#fbbf24" strokeWidth="3.4" strokeLinecap="round" />
-      <circle cx="41" cy="40" r="10" fill="#0ea5e9" fillOpacity="0.22" stroke="#38bdf8" strokeWidth="3.4" />
-      <path d="M48.5 47.5L56 55" stroke="#38bdf8" strokeWidth="4" strokeLinecap="round" />
-      <path d="M41 34.5l1.4 3.6 3.6 1.4-3.6 1.4L41 44.5l-1.4-3.6-3.6-1.4 3.6-1.4z" fill="#e0f2fe" />
+      <rect x="2" y="2" width="60" height="60" rx="14" fill="#000000" />
+      <path d="M22 26h20l-2 22a4 4 0 0 1-4 3.6H28A4 4 0 0 1 24 48z" fill="#0d6efd" />
+      <path d="M27 26v-3a5 5 0 0 1 10 0v3" fill="none" stroke="#ffffff" strokeWidth="3.4" strokeLinecap="round" />
+      <circle cx="41" cy="40" r="10" fill="#0d6efd" fillOpacity="0.22" stroke="#ffffff" strokeWidth="3.4" />
+      <path d="M48.5 47.5L56 55" stroke="#ffffff" strokeWidth="4" strokeLinecap="round" />
+      <path d="M41 34.5l1.4 3.6 3.6 1.4-3.6 1.4L41 44.5l-1.4-3.6-3.6-1.4 3.6-1.4z" fill="#ffffff" />
     </svg>
   );
 }
@@ -119,9 +119,9 @@ export function PartnerBadge({ partner }: { partner: string }) {
           y="32"
           textAnchor="middle"
           fontSize="24"
-          fontWeight="800"
+          fontWeight="700"
           fill="#ffffff"
-          fontFamily="system-ui, sans-serif"
+          fontFamily="Inter, system-ui, Avenir, Helvetica, Arial, sans-serif"
         >
           {p.glyph}
         </text>
