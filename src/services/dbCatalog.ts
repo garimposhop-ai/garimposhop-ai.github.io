@@ -98,16 +98,26 @@ export function normalizeCatalog(list: DbProduto[]): ProdutoAfiliadoForDetail[] 
 export function loadCatalog(): Promise<ProdutoAfiliadoForDetail[]> {
   if (!cache) {
     cache = fetch("/db.json")
-      .then((r) => (r.ok ? r.json() : { produtos: [] }))
+      .then((r) => {
+        if (!r.ok) throw new Error(`db.json HTTP ${r.status}`);
+        return r.json();
+      })
       .then((data) => {
-        const list: DbProduto[] = Array.isArray(data)
+        const list: DbProduto[] | null = Array.isArray(data)
           ? data
           : Array.isArray(data?.produtos)
             ? data.produtos
-            : [];
+            : null;
+        if (!list) throw new Error("db.json sem lista de produtos");
         return normalizeCatalog(list);
       })
-      .catch(() => []);
+      .catch(() => {
+        // Falha transitoria (rede/HTTP/JSON) nao cacheia vazio p/
+        // sempre (monkey 2026-12-13): limpa o cache p/ a proxima
+        // navegacao/busca tentar de novo; esta chamada retorna [].
+        cache = null;
+        return [];
+      });
   }
   return cache;
 }

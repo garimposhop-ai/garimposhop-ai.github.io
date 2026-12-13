@@ -136,6 +136,18 @@ describe("loadCatalog + servicos sobre db.json", () => {
     expect(await loadCatalog()).toEqual([]);
   });
 
+  it("monkey: falha transitoria nao cacheia vazio — proxima chamada tenta de novo", async () => {
+    let calls = 0;
+    globalThis.fetch = (async () => {
+      calls++;
+      if (calls === 1) throw new Error("rede");
+      return { ok: true, json: async () => ({ produtos: [{ ...base, id: "x" }] }) };
+    }) as unknown as typeof fetch;
+    expect(await loadCatalog()).toEqual([]);
+    expect(await loadCatalog()).toHaveLength(1);
+    expect(calls).toBe(2);
+  });
+
   it("paginate e shuffle nao mutam a entrada", () => {
     expect(paginate([1, 2, 3, 4], 2, 2)).toEqual([3, 4]);
     expect(paginate([1, 2], 0, 10)).toEqual([1, 2]);
