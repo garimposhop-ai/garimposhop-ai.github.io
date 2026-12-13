@@ -1,4 +1,5 @@
 import { Icon } from "./icons";
+import { priceLabel, productRoute } from "../product";
 
 interface ProductProps {
   id: string;
@@ -19,12 +20,8 @@ export function CardProduct({ id, title, description, categorySlug, price, image
           <Icon name={categorySlug ?? "geral"} size={16} />
           {description}
         </span>
-        {typeof price === "number" && price > 0 && (
-          <p class="gs-price">
-            {price.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
-          </p>
-        )}
-        <a href={`/view-product/${id}`} class="gs-btn" aria-label={`Ver detalhes de ${title}`}>
+        <p class="gs-price">{priceLabel(price)}</p>
+        <a href={productRoute(id)} class="gs-btn" aria-label={`Ver detalhes de ${title}`}>
           Ver detalhes
         </a>
       </div>

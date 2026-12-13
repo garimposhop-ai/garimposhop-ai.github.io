@@ -4,6 +4,15 @@ import { Icon } from "./icons";
 
 // Busca local sobre o db.json. Dentro de uma categoria, a busca combina
 // com o filtro da categoria (?q=); fora dela, busca no catalogo todo.
+// Retorna null para busca vazia (nao navega).
+export function searchRoute(url: string, rawQuery: string): string | null {
+  const q = rawQuery.trim();
+  if (!q) return null;
+  const path = url.split("?")[0];
+  const match = path.match(/^\/products\/(?!q\/)([^/]+)$/);
+  if (match) return `/products/${match[1]}?q=${encodeURIComponent(q)}`;
+  return `/products/q/${encodeURIComponent(q)}`;
+}
 export function HeaderSearchBar({
   placeholder = "Buscar ofertas de todas as categorias...",
 }: {
@@ -14,15 +23,8 @@ export function HeaderSearchBar({
 
   function handleSubmit(e: Event) {
     e.preventDefault();
-    const q = query.trim();
-    if (!q) return;
-    const path = url.split("?")[0];
-    const match = path.match(/^\/products\/(?!q\/)([^/]+)$/);
-    if (match) {
-      route(`/products/${match[1]}?q=${encodeURIComponent(q)}`);
-    } else {
-      route(`/products/q/${encodeURIComponent(q)}`);
-    }
+    const target = searchRoute(url, query);
+    if (target) route(target);
   }
 
   return (

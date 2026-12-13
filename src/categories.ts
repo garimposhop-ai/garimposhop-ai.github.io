@@ -136,8 +136,15 @@ export function filterProducts<T extends FilterableProduct>(
   }
   const q = normalizeText(opts.query ?? "");
   if (q) {
+    // Busca por alias/label/slug da categoria ("cosmeticos",
+    // "beleza e cuidado pessoal", "pet shop") retorna os produtos
+    // da categoria mesmo se o titulo nao contem o termo.
+    const aliasCat = resolveCategory(opts.query ?? "");
     const terms = q.split(" ").filter(Boolean);
     out = out.filter((p) => {
+      if (aliasCat && p.CategoriaSlug === aliasCat.slug) return true;
+      // Sem expandir aliases no haystack: "bolsa" casaria com o alias
+      // "bolsas" e poluiria a busca textual dentro da categoria.
       const hay = normalizeText(`${p.TituloProduto} ${p.CategoriaProduto}`);
       return terms.every((t) => hay.includes(t));
     });

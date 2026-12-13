@@ -91,3 +91,40 @@ describe("filterProducts categoria + busca combinadas", () => {
     expect(filterProducts(products, { query: "relogio" })).toHaveLength(1);
   });
 });
+
+import { categoryLabel, normalizeText, slugify } from "./categories";
+
+describe("busca por alias de categoria", () => {
+  const products = REAL_TITLES.map(([title], i) => {
+    const cat = deriveCategory("geral", title);
+    return {
+      TituloProduto: title,
+      CategoriaProduto: cat?.label ?? "Geral",
+      CategoriaSlug: cat?.slug ?? "geral",
+      id: i,
+    };
+  });
+
+  it("alias retorna produtos da categoria mesmo sem o termo no titulo", () => {
+    expect(filterProducts(products, { query: "cosmeticos" })).toHaveLength(1);
+    expect(filterProducts(products, { query: "beleza e cuidado pessoal" })).toHaveLength(1);
+    expect(filterProducts(products, { query: "perfumaria" })).toHaveLength(1);
+    expect(filterProducts(products, { query: "moda" })).toHaveLength(3);
+    expect(filterProducts(products, { query: "calcados" })).toHaveLength(3);
+    expect(filterProducts(products, { query: "pet shop" })).toHaveLength(0);
+    expect(filterProducts(products, { query: "casa, moveis e decoracao" })).toHaveLength(2);
+  });
+
+  it("utilitarios de texto", () => {
+    expect(normalizeText("Ação %C3%A9")).toContain("acao");
+    expect(normalizeText("100% solto")).toBe("100 solto");
+    expect(slugify("Joias e Relógios")).toBe("joias-e-relogios");
+    expect(categoryLabel("beleza")).toBe("Beleza");
+    expect(categoryLabel("Categoria%20Nova")).toBe("Categoria Nova");
+    expect(categoryLabel("100%")).toBe("100%");
+    expect(resolveCategory("desconhecida-xyz")).toBeNull();
+    expect(deriveCategory("categoria-especifica-desconhecida", "Perfume")).toBeNull();
+    expect(filterProducts(products, { category: "desconhecida-xyz" })).toHaveLength(0);
+    expect(filterProducts(products, {})).toHaveLength(products.length);
+  });
+});

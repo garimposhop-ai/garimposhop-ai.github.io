@@ -1,3 +1,39 @@
+export function TitleListView({
+  term,
+  products,
+  loading,
+}: {
+  term: string;
+  products: ProdutoAfiliadoForList[];
+  loading: boolean;
+}) {
+  return (
+    <>
+      <Header />
+      <div class="gs-container gs-main">
+        <h1>Você buscou por: {term}</h1>
+        {loading ? (
+          <p>Carregando produtos...</p>
+        ) : products.length === 0 ? (
+          <div class="gs-empty" role="status">
+            <p>Nenhuma oferta encontrada para “{term}” no catálogo de hoje.</p>
+            <p>
+              <a href="/">Ver todas as ofertas</a>
+            </p>
+          </div>
+        ) : (
+          <>
+            <p>
+              {products.length} {products.length === 1 ? "oferta encontrada" : "ofertas encontradas"}
+            </p>
+            <ProductGrid products={products} />
+          </>
+        )}
+      </div>
+    </>
+  );
+}
+
 import { useEffect, useState } from "preact/hooks";
 import { Header } from "../../components/Header";
 import { ProductGrid } from "./ProductGrid";
@@ -37,29 +73,5 @@ export function ListProdutosAfiliadosPorTituloRender({
     };
   }, [term]);
 
-  return (
-    <>
-      <Header />
-      <div class="gs-container gs-main">
-        <h1>Você buscou por: {term}</h1>
-        {loading ? (
-          <p>Carregando produtos...</p>
-        ) : products.length === 0 ? (
-          <div class="gs-empty" role="status">
-            <p>Nenhuma oferta encontrada para “{term}” no catálogo de hoje.</p>
-            <p>
-              <a href="/">Ver todas as ofertas</a>
-            </p>
-          </div>
-        ) : (
-          <>
-            <p>
-              {products.length} {products.length === 1 ? "oferta encontrada" : "ofertas encontradas"}
-            </p>
-            <ProductGrid products={products} />
-          </>
-        )}
-      </div>
-    </>
-  );
+  return <TitleListView term={term} products={products} loading={loading} />;
 }

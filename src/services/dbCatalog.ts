@@ -2,12 +2,13 @@
 // cadeia DEN/DEV (sem recuperacao de produtos via API no navegador).
 import { ProdutoAfiliadoForDetail } from "../types/TypeProduct";
 import { deriveCategory, slugify } from "../categories";
+import { isValidPrice, safeHttpsUrl } from "../product";
 
 type DbProduto = Record<string, unknown>;
 
 let cache: Promise<ProdutoAfiliadoForDetail[]> | null = null;
 
-function mapProduto(p: DbProduto, i: number): ProdutoAfiliadoForDetail {
+export function mapProduto(p: DbProduto, i: number): ProdutoAfiliadoForDetail {
   // Aceita o schema da cadeia (nome/preco/categoria/link_afiliado/imagem)
   // e o schema ProdutoAfiliado (TituloProduto/PrecoProduto/...).
   const str = (...ks: string[]) => {
@@ -23,15 +24,24 @@ function mapProduto(p: DbProduto, i: number): ProdutoAfiliadoForDetail {
   // db.json hoje traz categoria generica ("geral"): deriva do titulo no
   // front, sem alterar o db.json. Categoria fina depende do DEN.
   const derivada = deriveCategory(categoriaBruta, titulo);
+  const preco = num("PrecoProduto", "preco");
+  // Uuid aceita string ou numero do db.json; vazio cai para o indice.
+  const uuidBruto = str("Uuid", "id", "slug") ||
+    (typeof p["id"] === "number" && Number.isFinite(p["id"]) ? String(p["id"]) : "") ||
+    String(i + 1);
   return {
     Id: num("Id", "id") || i + 1,
-    Uuid: str("Uuid", "id", "slug") || String(i + 1),
+    Uuid: uuidBruto.trim() || String(i + 1),
     UserModelID: 0,
     TituloProduto: titulo,
     DescricaoProduto: str("DescricaoProduto", "descricao_curta", "descricao"),
-    PrecoProduto: num("PrecoProduto", "preco"),
+    // Preco 0/invalido/NaN vira sentinela 0; exibicao honesta via
+    // priceLabel, nunca "R$ 0,00".
+    PrecoProduto: isValidPrice(preco) ? preco : 0,
     LinkImagemProduto: str("LinkImagemProduto", "imagem", "image"),
-    LinkAfiliadoProduto: str("LinkAfiliadoProduto", "link_afiliado", "link"),
+    // Link afiliado so https valido; javascript:/http/invalido vira ""
+    // e o detalhe nao renderiza href clicavel.
+    LinkAfiliadoProduto: safeHttpsUrl(str("LinkAfiliadoProduto", "link_afiliado", "link")) ?? "",
     CategoriaProduto: derivada?.label ?? categoriaBruta,
     CategoriaSlug: derivada?.slug ?? slugify(categoriaBruta),
     IdOrigemPlataformaProduto: str("IdOrigemPlataformaProduto", "marketplace"),
@@ -40,6 +50,23 @@ function mapProduto(p: DbProduto, i: number): ProdutoAfiliadoForDetail {
     UpdatedAt: str("UpdatedAt"),
     Comissao: num("Comissao", "comissao"),
   };
+}
+
+/**
+ * Normaliza a lista do db.json: mapeia, descarta inativo/sem titulo e
+ * garante Uuid unico — colisao ganha sufixo deterministico "-2", "-3"
+ * (o primeiro mantem o Uuid original, rotas existentes nao quebram).
+ */
+export function normalizeCatalog(list: DbProduto[]): ProdutoAfiliadoForDetail[] {
+  const seen = new Map<string, number>();
+  return list
+    .map(mapProduto)
+    .filter((p) => p.Ativo && p.TituloProduto)
+    .map((p) => {
+      const count = (seen.get(p.Uuid) ?? 0) + 1;
+      seen.set(p.Uuid, count);
+      return count === 1 ? p : { ...p, Uuid: `${p.Uuid}-${count}` };
+    });
 }
 
 export function loadCatalog(): Promise<ProdutoAfiliadoForDetail[]> {
@@ -52,11 +79,16 @@ export function loadCatalog(): Promise<ProdutoAfiliadoForDetail[]> {
           : Array.isArray(data?.produtos)
             ? data.produtos
             : [];
-        return list.map(mapProduto).filter((p) => p.Ativo && p.TituloProduto);
+        return normalizeCatalog(list);
       })
       .catch(() => []);
   }
   return cache;
+}
+
+/** So para testes: limpa o cache do catalogo entre casos. */
+export function resetCatalogCache(): void {
+  cache = null;
 }
 
 export function paginate<T>(list: T[], page: number, size: number): T[] {

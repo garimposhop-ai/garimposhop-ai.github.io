@@ -8,27 +8,13 @@ import { Icon } from "./icons";
 import { fetchProductsRandoms } from "../services/ServiceProdutosAfiliadosRandomized";
 import type { ProdutoAfiliadoForList } from "../types/TypeProduct";
 
-export function HomeContainer() {
-  const [products, setProducts] = useState<ProdutoAfiliadoForList[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    let alive = true;
-    fetchProductsRandoms()
-      .then((data) => {
-        if (alive) setProducts(data);
-      })
-      .catch(() => {
-        if (alive) setProducts([]);
-      })
-      .finally(() => {
-        if (alive) setLoading(false);
-      });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
+export function HomeContainerView({
+  products,
+  loading,
+}: {
+  products: ProdutoAfiliadoForList[];
+  loading: boolean;
+}) {
   const firstPart = products.slice(0, 3);
   const secondPart = products.slice(3, 6);
 
@@ -122,4 +108,28 @@ export function HomeContainer() {
       </section>
     </div>
   );
+}
+
+export function HomeContainer() {
+  const [products, setProducts] = useState<ProdutoAfiliadoForList[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let alive = true;
+    fetchProductsRandoms()
+      .then((data) => {
+        if (alive) setProducts(data);
+      })
+      .catch(() => {
+        if (alive) setProducts([]);
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  return <HomeContainerView products={products} loading={loading} />;
 }

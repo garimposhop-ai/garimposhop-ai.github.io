@@ -1,42 +1,16 @@
-import { useEffect, useState } from "preact/hooks";
-import { useLocation } from "preact-iso";
-import { Header } from "../../components/Header";
-import { Icon } from "../../components/icons";
-import { ProductGrid } from "./ProductGrid";
-import { categoryLabel, resolveCategory } from "../../categories";
-import { fetchProductsByCategory } from "../../services/ServiceProdutosAfiliadosByCategory";
-import type { ProdutoAfiliadoForList } from "../../types/TypeProduct";
-
-export function ListProdutosAfiliadosPorCategoriaRender({
+export function CategoryListView({
   category,
+  query,
+  products,
+  loading,
 }: {
   category: string;
+  query: string;
+  products: ProdutoAfiliadoForList[];
+  loading: boolean;
 }) {
-  const { url } = useLocation();
-  const query = new URLSearchParams(url.split("?")[1] ?? "").get("q") ?? "";
-  const [products, setProducts] = useState<ProdutoAfiliadoForList[]>([]);
-  const [loading, setLoading] = useState(true);
   const cat = resolveCategory(category);
   const label = cat?.label ?? categoryLabel(category);
-
-  useEffect(() => {
-    let alive = true;
-    setLoading(true);
-    fetchProductsByCategory(category, 1, 200, query)
-      .then((data) => {
-        if (alive) setProducts(data);
-      })
-      .catch(() => {
-        if (alive) setProducts([]);
-      })
-      .finally(() => {
-        if (alive) setLoading(false);
-      });
-    return () => {
-      alive = false;
-    };
-  }, [category, query]);
-
   return (
     <>
       <Header />
@@ -72,5 +46,47 @@ export function ListProdutosAfiliadosPorCategoriaRender({
         )}
       </div>
     </>
+  );
+}
+
+import { useEffect, useState } from "preact/hooks";
+import { useLocation } from "preact-iso";
+import { Header } from "../../components/Header";
+import { Icon } from "../../components/icons";
+import { ProductGrid } from "./ProductGrid";
+import { categoryLabel, resolveCategory } from "../../categories";
+import { fetchProductsByCategory } from "../../services/ServiceProdutosAfiliadosByCategory";
+import type { ProdutoAfiliadoForList } from "../../types/TypeProduct";
+
+export function ListProdutosAfiliadosPorCategoriaRender({
+  category,
+}: {
+  category: string;
+}) {
+  const { url } = useLocation();
+  const query = new URLSearchParams(url.split("?")[1] ?? "").get("q") ?? "";
+  const [products, setProducts] = useState<ProdutoAfiliadoForList[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let alive = true;
+    setLoading(true);
+    fetchProductsByCategory(category, 1, 200, query)
+      .then((data) => {
+        if (alive) setProducts(data);
+      })
+      .catch(() => {
+        if (alive) setProducts([]);
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [category, query]);
+
+  return (
+    <CategoryListView category={category} query={query} products={products} loading={loading} />
   );
 }
