@@ -53,11 +53,15 @@ export function normalizeText(value: string): string {
   } catch {
     /* rota ja decodificada ou com % solto: usa como veio */
   }
+  // NFKD dobra fullwidth/ligadura (Ａ, ﬀ, K); letras de qualquer
+  // alfabeto e emoji sobrevivem (busca "中文"/"🔥" nao vira vazia),
+  // pontuacao/regex ("...", "%", ".*") some — quem chama trata o
+  // resultado vazio como "sem termo", nunca como "tudo".
   return v
-    .normalize("NFD")
+    .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/[^\p{L}\p{N}\p{Extended_Pictographic}]+/gu, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -132,15 +136,23 @@ export function filterProducts<T extends FilterableProduct>(
   if (opts.category) {
     const cat = resolveCategory(opts.category);
     const wanted = cat ? cat.slug : slugify(opts.category);
+    // Slug malformado que normaliza para "" ("!!!", emoji, traversal
+    // puro) nao casa com nada — nunca com produto de slug vazio.
+    if (!wanted) return [];
     out = out.filter((p) => p.CategoriaSlug === wanted);
   }
   const q = normalizeText(opts.query ?? "");
+  if ((opts.query ?? "").trim() && !q) {
+    // Busca so de pontuacao/emoji-removido/regex ("...", "%", ".*"):
+    // estado vazio honesto, nao o catalogo inteiro como "resultado".
+    return [];
+  }
   if (q) {
     // Busca por alias/label/slug da categoria ("cosmeticos",
     // "beleza e cuidado pessoal", "pet shop") retorna os produtos
     // da categoria mesmo se o titulo nao contem o termo.
     const aliasCat = resolveCategory(opts.query ?? "");
-    const terms = q.split(" ").filter(Boolean);
+    const terms = [...new Set(q.split(" ").filter(Boolean))].slice(0, 20);
     out = out.filter((p) => {
       if (aliasCat && p.CategoriaSlug === aliasCat.slug) return true;
       // Sem expandir aliases no haystack: "bolsa" casaria com o alias

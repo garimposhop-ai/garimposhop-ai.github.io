@@ -1,5 +1,5 @@
 import { Icon } from "./icons";
-import { priceLabel, productRoute } from "../product";
+import { priceLabel, productRoute, safeProductImage } from "../product";
 
 interface ProductProps {
   id: string;
@@ -13,7 +13,7 @@ interface ProductProps {
 export function CardProduct({ id, title, description, categorySlug, price, image }: ProductProps) {
   return (
     <article class="gs-card">
-      <img src={image} alt={`Foto do produto: ${title}`} loading="lazy" />
+      <img src={safeProductImage(image)} alt={`Foto do produto: ${title}`} loading="lazy" />
       <div class="gs-card-body">
         <h3 class="gs-card-title">{title}</h3>
         <span class="gs-card-cat">

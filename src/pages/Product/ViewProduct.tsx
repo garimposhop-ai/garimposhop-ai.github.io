@@ -8,7 +8,7 @@ import type {
   ProdutoAfiliadoForDetail,
   ProdutoAfiliadoForList,
 } from "../../types/TypeProduct";
-import { priceLabel, safeHttpsUrl } from "../../product";
+import { priceLabel, safeEncodeURIComponent, safeHttpsUrl, safeProductImage } from "../../product";
 
 export function ViewProductView({
   loading,
@@ -39,12 +39,18 @@ export function ViewProductView({
           <>
             <article class="gs-product">
               <div class="gs-product-media">
-                <img src={p.LinkImagemProduto} alt={`Foto do produto: ${p.TituloProduto}`} />
+                <img src={safeProductImage(p.LinkImagemProduto)} alt={`Foto do produto: ${p.TituloProduto}`} />
               </div>
               <div class="gs-product-info">
                 <span class="gs-card-cat">
                   <Icon name={p.CategoriaSlug} size={18} />
-                  <a href={`/products/${p.CategoriaSlug}`}>{p.CategoriaProduto}</a>
+                  {p.CategoriaSlug ? (
+                    <a href={`/products/${safeEncodeURIComponent(p.CategoriaSlug)}`}>
+                      {p.CategoriaProduto}
+                    </a>
+                  ) : (
+                    <span>{p.CategoriaProduto}</span>
+                  )}
                 </span>
                 <h1>{p.TituloProduto}</h1>
                 {p.DescricaoProduto && <p>{p.DescricaoProduto}</p>}

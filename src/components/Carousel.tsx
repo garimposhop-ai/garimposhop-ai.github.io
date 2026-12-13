@@ -51,7 +51,7 @@ export function CarouselView({ slides, index, pausedByUser, onGo, onTogglePause,
         </div>
         <div class="gs-slide-media">
           <img
-            src={product.LinkImagemProduto}
+            src={safeProductImage(product.LinkImagemProduto)}
             alt={`Foto do produto: ${product.TituloProduto}`}
             loading={index === 0 ? "eager" : "lazy"}
           />
@@ -109,7 +109,7 @@ import { fetchProductsRandoms } from "../services/ServiceProdutosAfiliadosRandom
 import type { ProdutoAfiliadoForList } from "../types/TypeProduct";
 import { Icon, PartnerBadge } from "./icons";
 import "./Carousel.css";
-import { priceLabel, productRoute } from "../product";
+import { priceLabel, productRoute, safeProductImage } from "../product";
 
 // [GARIMPO SHOP] Carrossel com artes proprias (CSS/SVG) montadas a partir
 // dos produtos reais do db.json: imagem do proprio produto afiliado,

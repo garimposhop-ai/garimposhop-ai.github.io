@@ -21,7 +21,7 @@ export function CategoryListView({
         {query && (
           <p>
             Busca dentro de {label}: <strong>“{query}”</strong>{" "}
-            <a href={`/products/${cat?.slug ?? category}`}>limpar busca</a>
+            <a href={`/products/${safeEncodeURIComponent(cat?.slug ?? category)}`}>limpar busca</a>
           </p>
         )}
         {loading ? (
@@ -55,6 +55,7 @@ import { Header } from "../../components/Header";
 import { Icon } from "../../components/icons";
 import { ProductGrid } from "./ProductGrid";
 import { categoryLabel, resolveCategory } from "../../categories";
+import { safeEncodeURIComponent } from "../../product";
 import { fetchProductsByCategory } from "../../services/ServiceProdutosAfiliadosByCategory";
 import type { ProdutoAfiliadoForList } from "../../types/TypeProduct";
 

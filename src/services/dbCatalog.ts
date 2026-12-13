@@ -2,13 +2,18 @@
 // cadeia DEN/DEV (sem recuperacao de produtos via API no navegador).
 import { ProdutoAfiliadoForDetail } from "../types/TypeProduct";
 import { deriveCategory, slugify } from "../categories";
-import { isValidPrice, safeHttpsUrl } from "../product";
+import { isValidPrice, safeHttpsUrl, toWellFormedString } from "../product";
 
 type DbProduto = Record<string, unknown>;
 
 let cache: Promise<ProdutoAfiliadoForDetail[]> | null = null;
 
-export function mapProduto(p: DbProduto, i: number): ProdutoAfiliadoForDetail {
+export function mapProduto(raw: DbProduto, i: number): ProdutoAfiliadoForDetail {
+  // Item malformado do db.json (null, string, numero, array) nao pode
+  // derrubar o catalogo inteiro: vira produto vazio e o filtro de
+  // titulo do normalizeCatalog descarta so ele.
+  const p: DbProduto =
+    raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
   // Aceita o schema da cadeia (nome/preco/categoria/link_afiliado/imagem)
   // e o schema ProdutoAfiliado (TituloProduto/PrecoProduto/...).
   const str = (...ks: string[]) => {
@@ -19,14 +24,14 @@ export function mapProduto(p: DbProduto, i: number): ProdutoAfiliadoForDetail {
     for (const k of ks) if (typeof p[k] === "number") return p[k] as number;
     return 0;
   };
-  const titulo = str("TituloProduto", "nome", "titulo");
+  const titulo = str("TituloProduto", "nome", "titulo").trim();
   const categoriaBruta = str("CategoriaProduto", "categoria", "category") || "geral";
   // db.json hoje traz categoria generica ("geral"): deriva do titulo no
   // front, sem alterar o db.json. Categoria fina depende do DEN.
   const derivada = deriveCategory(categoriaBruta, titulo);
   const preco = num("PrecoProduto", "preco");
   // Uuid aceita string ou numero do db.json; vazio cai para o indice.
-  const uuidBruto = str("Uuid", "id", "slug") ||
+  const uuidBruto = toWellFormedString(str("Uuid", "id", "slug")) ||
     (typeof p["id"] === "number" && Number.isFinite(p["id"]) ? String(p["id"]) : "") ||
     String(i + 1);
   return {
@@ -38,12 +43,25 @@ export function mapProduto(p: DbProduto, i: number): ProdutoAfiliadoForDetail {
     // Preco 0/invalido/NaN vira sentinela 0; exibicao honesta via
     // priceLabel, nunca "R$ 0,00".
     PrecoProduto: isValidPrice(preco) ? preco : 0,
-    LinkImagemProduto: str("LinkImagemProduto", "imagem", "image"),
+    // Imagem so https publico; javascript:/data:/http/vazia vira ""
+    // e a tela usa o logo como fallback (nunca src inseguro/vazio).
+    LinkImagemProduto: safeHttpsUrl(str("LinkImagemProduto", "imagem", "image")) ?? "",
     // Link afiliado so https valido; javascript:/http/invalido vira ""
     // e o detalhe nao renderiza href clicavel.
     LinkAfiliadoProduto: safeHttpsUrl(str("LinkAfiliadoProduto", "link_afiliado", "link")) ?? "",
-    CategoriaProduto: derivada?.label ?? categoriaBruta,
-    CategoriaSlug: derivada?.slug ?? slugify(categoriaBruta),
+    // Categoria so de simbolos/traversal/script ("!!!", "../../etc",
+    // "javascript:...") nao vira rotulo, slug vazio nem link: cai
+    // para "Geral"/"geral" honesto (produto segue na home/busca).
+    CategoriaProduto:
+      derivada?.label ??
+      (slugify(categoriaBruta) && !/[/\\:<>\u0000-\u001f]/.test(categoriaBruta)
+        ? categoriaBruta
+        : "Geral"),
+    CategoriaSlug:
+      derivada?.slug ??
+      (slugify(categoriaBruta) && !/[/\\:<>\u0000-\u001f]/.test(categoriaBruta)
+        ? slugify(categoriaBruta)
+        : "geral"),
     IdOrigemPlataformaProduto: str("IdOrigemPlataformaProduto", "marketplace"),
     Ativo: p["Ativo"] !== false && p["em_estoque"] !== false,
     CreatedAt: str("CreatedAt"),
@@ -58,15 +76,23 @@ export function mapProduto(p: DbProduto, i: number): ProdutoAfiliadoForDetail {
  * (o primeiro mantem o Uuid original, rotas existentes nao quebram).
  */
 export function normalizeCatalog(list: DbProduto[]): ProdutoAfiliadoForDetail[] {
-  const seen = new Map<string, number>();
-  return list
-    .map(mapProduto)
-    .filter((p) => p.Ativo && p.TituloProduto)
-    .map((p) => {
-      const count = (seen.get(p.Uuid) ?? 0) + 1;
-      seen.set(p.Uuid, count);
-      return count === 1 ? p : { ...p, Uuid: `${p.Uuid}-${count}` };
-    });
+  const mapped = list.map(mapProduto).filter((p) => p.Ativo && p.TituloProduto);
+  // Sufixo de colisao pula Uuids que ja existem no catalogo: com
+  // ["dup", "dup", "dup-2"] o segundo vira "dup-3" e o "dup-2"
+  // original mantem a rota — nenhum Uuid final se repete.
+  const reserved = new Set(mapped.map((p) => p.Uuid));
+  const used = new Set<string>();
+  return mapped.map((p) => {
+    if (!used.has(p.Uuid)) {
+      used.add(p.Uuid);
+      return p;
+    }
+    let n = 2;
+    while (used.has(`${p.Uuid}-${n}`) || reserved.has(`${p.Uuid}-${n}`)) n++;
+    const uuid = `${p.Uuid}-${n}`;
+    used.add(uuid);
+    return { ...p, Uuid: uuid };
+  });
 }
 
 export function loadCatalog(): Promise<ProdutoAfiliadoForDetail[]> {
