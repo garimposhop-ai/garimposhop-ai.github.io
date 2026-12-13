@@ -36,3 +36,14 @@ GA4/GTM/Meta Pixel/AdSense próprios (nenhum ID do [GARIMPO] foi reutilizado),
 `ads.txt` com o pub próprio e bio de `@garimposhop_ai` apontando para
 https://garimposhop-ai.github.io/ . Detalhes em `garimposhop-ai-docs`
 (doc `20-pendencias-garimpo-shop.md`).
+
+## Testes
+
+Comando único de reprodução da suíte do front (na raiz do repo):
+
+```sh
+bun test --coverage
+```
+
+Sem rede, sem timer e sem snapshot: os testes renderizam para string e
+disparam handlers puros; `db.json` entra só como fixture em memória.

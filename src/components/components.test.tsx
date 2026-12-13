@@ -298,3 +298,56 @@ describe("views apresentacionais", () => {
     expect(JSON.stringify(pre)).toContain("gs-footer");
   });
 });
+
+describe("CarouselView handlers (pausa transitoria e navegacao)", () => {
+  it("hover/foco pausam e retomam; botoes e dots chamam onGo/onTogglePause", () => {
+    const calls: unknown[] = [];
+    const slides = [detail({ Uuid: "s1" }), detail({ Uuid: "s2", TituloProduto: "Batom" })];
+    // Chama a view como funcao e dispara os handlers do VNode: sem DOM,
+    // sem timer (autoplay e do wrapper Carousel, fora daqui).
+    const vnode = CarouselView({
+      slides,
+      index: 0,
+      pausedByUser: false,
+      onGo: (n: number) => calls.push(["go", n]),
+      onTogglePause: () => calls.push(["toggle"]),
+      onTransientPause: (p: boolean) => calls.push(["transient", p]),
+    }) as { props: Record<string, unknown> };
+    const nodes: Array<Record<string, unknown>> = [];
+    const walk = (node: unknown): void => {
+      if (!node || typeof node !== "object") return;
+      if (Array.isArray(node)) return node.forEach(walk);
+      const props = (node as { props?: Record<string, unknown> }).props;
+      if (!props) return;
+      nodes.push(props);
+      walk(props.children);
+    };
+    walk(vnode);
+    const section = nodes.find((p) => p["aria-roledescription"] === "carrossel")!;
+    (section.onMouseEnter as () => void)();
+    (section.onMouseLeave as () => void)();
+    (section.onFocusIn as () => void)();
+    const focusOut = section.onFocusOut as (e: unknown) => void;
+    // Foco ainda dentro da secao: nao retoma. Foco saiu: retoma.
+    focusOut({ currentTarget: { contains: () => true }, relatedTarget: {} });
+    focusOut({ currentTarget: { contains: () => false }, relatedTarget: null });
+    const byLabel = (label: string) => nodes.find((p) => p["aria-label"] === label)!;
+    (byLabel("Slide anterior").onClick as () => void)();
+    (byLabel("Próximo slide").onClick as () => void)();
+    (byLabel("Pausar rotação automática").onClick as () => void)();
+    const dot = nodes.find(
+      (p) => typeof p["aria-label"] === "string" && (p["aria-label"] as string).startsWith("Ir para o slide 2"),
+    )!;
+    (dot.onClick as () => void)();
+    expect(calls).toEqual([
+      ["transient", true],
+      ["transient", false],
+      ["transient", true],
+      ["transient", false],
+      ["go", -1],
+      ["go", 1],
+      ["toggle"],
+      ["go", 1],
+    ]);
+  });
+});
