@@ -63,8 +63,11 @@ describe("faixa de categorias drag+wheel+teclado", () => {
     const el = new FakeStrip();
     attachHorizontalStrip(el);
     el.fire("pointerdown", { pointerType: "mouse", clientX: 300, pointerId: 7 });
+    // Sem captura no pointerdown: capturar redireciona o click para a
+    // faixa e o link da categoria nao navega no desktop.
+    expect(el.captured).toEqual([]);
+    el.fire("pointermove", { clientX: 200, pointerId: 7 });
     expect(el.captured).toEqual([7]);
-    el.fire("pointermove", { clientX: 200 });
     expect(el.scrollLeft).toBe(100);
     expect(el.classes.has("is-dragging")).toBe(true);
     el.fire("pointerup");
@@ -73,6 +76,17 @@ describe("faixa de categorias drag+wheel+teclado", () => {
     expect(click.prevented).toBe(true);
     expect(click.stopped).toBe(true);
     // segundo clique (sem arrasto) nao e suprimido
+    expect(el.fire("click").prevented).toBeUndefined();
+  });
+
+  it("clique simples desktop nao captura ponteiro nem suprime navegacao", () => {
+    const el = new FakeStrip();
+    attachHorizontalStrip(el);
+    el.fire("pointerdown", { pointerType: "mouse", clientX: 300, pointerId: 9 });
+    el.fire("pointermove", { clientX: 303, pointerId: 9 });
+    el.fire("pointerup", { pointerId: 9 });
+    expect(el.captured).toEqual([]);
+    expect(el.scrollLeft).toBe(0);
     expect(el.fire("click").prevented).toBeUndefined();
   });
 

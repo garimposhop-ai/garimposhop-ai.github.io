@@ -44,6 +44,7 @@ export function attachHorizontalStrip(el: StripElement): () => void {
   let moved = false;
   let startX = 0;
   let startScroll = 0;
+  let activePointerId: number | undefined;
 
   const onWheel = (e: StripEvent) => {
     const applied = wheelDelta(el, e);
@@ -59,21 +60,28 @@ export function attachHorizontalStrip(el: StripElement): () => void {
     moved = false;
     startX = e.clientX ?? 0;
     startScroll = el.scrollLeft;
-    if (e.pointerId !== undefined) el.setPointerCapture?.(e.pointerId);
+    activePointerId = e.pointerId;
+    // Nao capturar aqui: setPointerCapture no pointerdown redireciona
+    // o click seguinte para a faixa (nav), e o link da categoria nunca
+    // recebe o clique no desktop. Captura so depois do limiar de
+    // arrasto, quando ja nao e um clique simples.
   };
 
   const onPointerMove = (e: StripEvent) => {
     if (!dragging) return;
     const dx = (e.clientX ?? 0) - startX;
-    if (Math.abs(dx) > DRAG_THRESHOLD_PX) {
+    if (!moved && Math.abs(dx) > DRAG_THRESHOLD_PX) {
       moved = true;
       el.classList.add("is-dragging");
+      const pointerId = e.pointerId ?? activePointerId;
+      if (pointerId !== undefined) el.setPointerCapture?.(pointerId);
     }
     if (moved) el.scrollLeft = startScroll - dx;
   };
 
   const endDrag = () => {
     dragging = false;
+    activePointerId = undefined;
     el.classList.remove("is-dragging");
   };
 

@@ -21,6 +21,7 @@ import { ViewProductView } from "../pages/Product/ViewProduct";
 import { ListProdutosAfiliadosPorCategoriaRender } from "../pages/Products/ListProdutosAfiliadosPorCategoriaRender";
 import { ListProdutosAfiliadosPorTituloRender } from "../pages/Products/ListProdutosAfiliadosPorTituloRender";
 import type { ProdutoAfiliadoForDetail } from "../types/TypeProduct";
+import { CATEGORIES } from "../categories";
 
 // preact-iso LocationProvider le location/history do ambiente.
 const g = globalThis as Record<string, unknown>;
@@ -148,6 +149,11 @@ describe("header: logo sem texto ao lado da busca, faixa de categorias", () => {
     expect(html).toContain("gs-shortcuts");
     expect(html).toContain('tabindex="0"');
     expect(html).toContain('draggable="false"');
+    // Cada categoria do menu aponta para sua listagem filtrada.
+    for (const cat of CATEGORIES) {
+      expect(html).toContain(`href="/products/${cat.slug}"`);
+    }
+    expect(html.match(/class="gs-shortcut"/g)).toHaveLength(CATEGORIES.length);
   });
 
   it("searchRoute: categoria combina, fora busca geral, vazio nao navega", () => {
