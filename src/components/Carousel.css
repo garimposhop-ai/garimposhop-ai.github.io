@@ -2,8 +2,8 @@
   position: relative;
   border-radius: 18px;
   overflow: hidden;
-  background: linear-gradient(120deg, #000000, rgb(24, 26, 27));
-  border: 1px solid rgba(140, 130, 115, 0.13);
+  background: linear-gradient(120deg, #1c0d07, rgb(24, 26, 27));
+  border: 1px solid rgba(238, 77, 45, 0.35);
 }
 
 .gs-slide {
@@ -25,7 +25,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #0d6efd;
+  color: #ff6b4a;
 }
 
 .gs-slide-title {
@@ -39,8 +39,8 @@
 
 .gs-slide-price {
   margin: 0;
-  /* fs-5 fw-bold text-success original (Bootstrap) */
-  color: #198754;
+  /* preco acento Shopee clareado p/ contraste no dark */
+  color: #ff6b4a;
   font-size: 1.25rem;
   font-weight: 700;
 }
@@ -83,8 +83,8 @@
   cursor: pointer;
 }
 
-.gs-carousel-btn:hover { background: #424649; }
-.gs-carousel-btn:focus-visible { outline: 2px solid #86b7fe; outline-offset: 2px; }
+.gs-carousel-btn:hover { background: #d44125; border-color: #d44125; }
+.gs-carousel-btn:focus-visible { outline: 2px solid #ff8a65; outline-offset: 2px; }
 
 .gs-carousel-dots {
   display: flex;
@@ -110,7 +110,7 @@
   border: 1px solid #a0a4a8;
 }
 
-.gs-carousel-dot[aria-current="true"]::after { background: #0d6efd; border-color: #0d6efd; }
+.gs-carousel-dot[aria-current="true"]::after { background: #ee4d2d; border-color: #ee4d2d; }
 
 .gs-carousel-status { color: #a0a4a8; min-width: 52px; text-align: right; }
 

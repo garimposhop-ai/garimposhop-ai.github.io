@@ -14,7 +14,7 @@
   top: 0;
   z-index: 1030;
   background: #000000;
-  border-bottom: 1px solid rgba(140, 130, 115, 0.13);
+  border-bottom: 2px solid #ee4d2d;
 }
 
 .gs-header-top {
@@ -58,7 +58,7 @@
 }
 
 .gs-logo-shop { color: #f8f9fa; }
-.gs-logo-ai { color: #0d6efd; }
+.gs-logo-ai { color: #ff6b4a; }
 
 .gs-search {
   display: flex;
@@ -73,7 +73,7 @@
   min-width: 0;
   height: 46px;
   padding: 0 14px;
-  border: 1px solid #ced4da;
+  border: 1px solid rgba(238, 77, 45, 0.55);
   border-right: 0;
   border-radius: 10px 0 0 10px;
   background: #000000;
@@ -83,7 +83,7 @@
 
 .gs-search-input::placeholder { color: #a0a4a8; }
 .gs-search-input:focus-visible {
-  outline: 2px solid #86b7fe;
+  outline: 2px solid #ff8a65;
   outline-offset: 1px;
 }
 
@@ -93,18 +93,18 @@
   gap: 7px;
   height: 46px;
   padding: 0 18px;
-  /* btn-dark original (Bootstrap) */
-  border: 1px solid #212529;
+  /* busca acento Shopee sobre dark */
+  border: 1px solid #ee4d2d;
   border-radius: 0 10px 10px 0;
-  background: #212529;
+  background: #ee4d2d;
   color: #fff;
   cursor: pointer;
   flex: 0 0 auto;
 }
 
-.gs-search-btn:hover { background: #424649; border-color: #373b3e; }
+.gs-search-btn:hover { background: #d44125; border-color: #d44125; }
 .gs-search-btn:focus-visible {
-  outline: 2px solid #86b7fe;
+  outline: 2px solid #ff8a65;
   outline-offset: 1px;
 }
 
@@ -143,11 +143,12 @@
 
 .gs-shortcut:hover,
 .gs-shortcut:focus-visible {
-  background: rgb(53, 59, 61);
+  background: rgba(238, 77, 45, 0.16);
   color: #fff;
+  outline: 1px solid rgba(238, 77, 45, 0.45);
 }
 
-.gs-shortcut svg { color: #0d6efd; }
+.gs-shortcut svg { color: #ff6b4a; }
 
 /* Mobile-first: logo centralizada e busca em largura total no celular. */
 .gs-header-logo { justify-content: center; }
@@ -178,7 +179,7 @@
 }
 .gs-header-utility nav { display: flex; gap: 16px; flex-wrap: wrap; }
 .gs-header-utility a { color: #f8f9fa; text-decoration: none; }
-.gs-header-utility a:hover { color: #0d6efd; }
+.gs-header-utility a:hover { color: #ff6b4a; }
 .gs-header-actions { display: none; gap: 8px; flex: 0 0 auto; }
 .gs-header-actions a {
   color: #f8f9fa;
@@ -190,7 +191,7 @@
   display: inline-flex;
   align-items: center;
 }
-.gs-header-actions a:hover { color: #0d6efd; }
+.gs-header-actions a:hover { color: #ff6b4a; border-color: rgba(238, 77, 45, 0.55); }
 @media (min-width: 900px) {
   .gs-header-actions { display: inline-flex; }
 }

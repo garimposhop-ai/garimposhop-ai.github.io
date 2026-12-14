@@ -67,8 +67,10 @@ body {
   border: 0px;
 }
 
+.page-link { color: #ff6b4a; }
 .page-link:hover {
-  background-color: rgb(53 59 61);
+  background-color: rgba(238, 77, 45, 0.16);
+  color: #fff;
 }
 
 #logo {

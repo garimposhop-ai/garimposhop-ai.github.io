@@ -1,4 +1,10 @@
 :root {
+  /* Identidade Shopee sobre dark: acento/hover oficiais, texto de preco clareado p/ contraste AA no fundo escuro. */
+  --gs-accent: #ee4d2d;
+  --gs-accent-hover: #d44125;
+  --gs-accent-text: #ff6b4a;
+  --gs-accent-soft: rgba(238, 77, 45, 0.14);
+  --gs-focus: #ff8a65;
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
@@ -118,13 +124,13 @@ main {
   color: #a0a4a8;
 }
 
-.gs-card-cat svg { color: #0d6efd; }
+.gs-card-cat svg { color: var(--gs-accent-text); }
 
 .gs-price {
   /* fs-5 fw-bold text-success original (Bootstrap) */
   font-size: 1.25rem;
   font-weight: 700;
-  color: #198754;
+  color: var(--gs-accent-text);
   margin: 0;
 }
 
@@ -136,15 +142,17 @@ main {
   margin-top: auto;
   padding: 10px 16px;
   border-radius: 10px;
-  /* btn-primary original (Bootstrap) */
-  background: #0d6efd;
+  /* CTA acento Shopee sobre dark */
+  background: var(--gs-accent);
   color: #fff;
-  border: 1px solid #0d6efd;
+  border: 1px solid var(--gs-accent);
   text-decoration: none;
   cursor: pointer;
 }
 
-.gs-btn:hover { background: #0b5ed7; border-color: #0a58ca; color: #fff; }
+.gs-btn:hover { background: var(--gs-accent-hover); border-color: var(--gs-accent-hover); color: #fff; }
+.gs-btn:focus-visible { outline: 2px solid var(--gs-focus); outline-offset: 2px; }
+.gs-card:hover { border-color: rgba(238, 77, 45, 0.45); }
 
 .gs-partners, .gs-brands {
   display: grid;
@@ -183,7 +191,7 @@ main {
   min-height: 84px;
 }
 
-.gs-brand-card:hover { border-color: #0d6efd; color: #fff; }
+.gs-brand-card:hover { border-color: var(--gs-accent); color: #fff; }
 .gs-brand-card small {
   display: block;
   color: #a0a4a8;
@@ -218,7 +226,7 @@ main {
   .gs-service h3 { font-size: 1.5rem; }
 }
 
-.gs-service h3 svg { color: #0d6efd; }
+.gs-service h3 svg { color: var(--gs-accent-text); }
 .gs-service p { margin: 0; color: #c8c3bc; }
 
 .gs-empty {
@@ -232,7 +240,7 @@ main {
 .gs-footer {
   margin-top: 48px;
   background: #000000;
-  border-top: 1px solid rgba(140, 130, 115, 0.13);
+  border-top: 2px solid var(--gs-accent);
   padding: 32px 0 40px;
   color: #f8f9fa;
   text-align: center;
@@ -241,7 +249,7 @@ main {
 .gs-footer .gs-logo { margin-bottom: 12px; justify-content: center; }
 .gs-footer p { margin: 0 0 10px; }
 .gs-footer a { color: #f8f9fa; }
-.gs-footer a:hover { color: #0d6efd; }
+.gs-footer a:hover { color: var(--gs-accent-text); }
 .gs-footer-links {
   display: flex;
   flex-wrap: wrap;
@@ -323,7 +331,7 @@ img { max-width: 100%; height: auto; }
   text-align: center;
 }
 .gs-footer-col { display: flex; flex-direction: column; gap: 8px; align-items: center; }
-.gs-footer-col h2 { font-size: 1rem; margin: 0 0 6px; color: #f8f9fa; }
+.gs-footer-col h2 { font-size: 1rem; margin: 0 0 6px; color: var(--gs-accent-text); }
 .gs-footer-col a { text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
 .gs-footer-brand .gs-logo { justify-content: center; }
 .gs-footer-social { display: flex; flex-direction: column; gap: 4px; }
